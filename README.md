@@ -1,6 +1,6 @@
 # Leica M Darkroom
 
-## M Private Darkroom v1.5.0 · 開發預覽 · 開発プレビュー
+## M Private Darkroom v1.5.0 · 正式版 · 正式リリース
 
 **40 original film LUTs · 13 texture controls · 12 darkroom recipes**  
 **40 款原創底片色表 · 13 項質感調整 · 12 款暗房配方**  
@@ -12,11 +12,11 @@
 | --- | --- | --- |
 | [<img src="docs/v1.5.0/Poster-en.jpg" alt="English poster" width="260">](docs/v1.5.0/Poster-en.jpg) | [<img src="docs/v1.5.0/Poster-zh-TW.jpg" alt="繁體中文海報" width="260">](docs/v1.5.0/Poster-zh-TW.jpg) | [<img src="docs/v1.5.0/Poster-ja.jpg" alt="日本語ポスター" width="260">](docs/v1.5.0/Poster-ja.jpg) |
 
-**[Download v1.5.0 preview APK / 下載預覽版 / プレビュー版APK](https://github.com/marvinsir/leica-m-darkroom/releases/download/v1.5.0/M-Private-Darkroom-1.5.0-arm64.apk)** · Android 10+ · ARM64
+**[Download v1.5.0 APK / 下載正式版 / 正式版APK](https://github.com/marvinsir/leica-m-darkroom/releases/download/v1.5.0/M-Private-Darkroom-1.5.0-arm64.apk)** · Android 10+ · ARM64
 
-[Preview release notes / 預覽版說明 / プレビュー版の詳細](https://github.com/marvinsir/leica-m-darkroom/releases/tag/v1.5.0) · Stable release / 穩定版 / 安定版 **v1.4.20**
+[Release notes / 正式版說明 / リリースノート](https://github.com/marvinsir/leica-m-darkroom/releases/tag/v1.5.0) · Previous release / 舊版 / 旧バージョン **v1.4.20**
 
-## Stable download · 穩定版下載 · 安定版 v1.4.20
+## Previous downloads · 舊版下載 · 旧バージョン v1.4.20
 
 **[Download the Android APK](https://github.com/marvinsir/leica-m-darkroom/releases/download/v1.4.20/Leica-M-Darkroom-1.4.20-arm64.apk)** · Android 10+ · ARM64
 
