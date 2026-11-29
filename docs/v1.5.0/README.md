@@ -2,6 +2,8 @@
 
 [English](#english) · [繁體中文](#繁體中文) · [日本語](#日本語)
 
+[Download the preview APK / 下載預覽版 / プレビュー版APK](https://github.com/marvinsir/leica-m-darkroom/releases/download/v1.5.0/M-Private-Darkroom-1.5.0-arm64.apk) · Android 10+ · ARM64
+
 | English | 繁體中文 | 日本語 |
 | --- | --- | --- |
 | [<img src="Poster-en.jpg" alt="English poster" width="260">](Poster-en.jpg) | [<img src="Poster-zh-TW.jpg" alt="繁體中文海報" width="260">](Poster-zh-TW.jpg) | [<img src="Poster-ja.jpg" alt="日本語ポスター" width="260">](Poster-ja.jpg) |
@@ -14,7 +16,7 @@ I’m Marvin. I’ve been shooting film for years and still enjoy the choices th
 
 The v1.5.0 development preview adds **40 original film-inspired LUTs** and a **Darkroom Texture** panel with 13 controls and 12 recipes. Choose the palette first, then adjust grain, halation, highlight bloom, density, digital texture or paper response to suit the image. Editing and image processing run locally. The app also develops supported RAWs, accepts custom `.cube` LUTs, converts photographed negatives, and offers white balance, crop, straightening, tone controls, depth-based bokeh, undo, history, and JPEG or PNG export.
 
-This page documents the private test build. The [v1.4.20 release](https://github.com/marvinsir/leica-m-darkroom/releases/tag/v1.4.20) remains the public Android download.
+The [v1.5.0 Android preview](https://github.com/marvinsir/leica-m-darkroom/releases/tag/v1.5.0) is available for ARM64 phones running Android 10 or later. The [v1.4.20 release](https://github.com/marvinsir/leica-m-darkroom/releases/tag/v1.4.20) is the stable build.
 
 ## 繁體中文
 
@@ -22,7 +24,7 @@ This page documents the private test build. The [v1.4.20 release](https://github
 
 v1.5.0 開發預覽加入 **40 款原創底片色表**，以及包含 **13 項調整、12 款配方**的「暗房質感」。先選色調，再按照片需要加入顆粒、紅色光暈、亮部柔光、底片密度、數位質感或相紙響應。影像在裝置上離線處理。原有的 RAW 顯影、自訂 `.cube`、翻拍負片轉正、白平衡、裁切拉正、影調、景深散景、復原、歷史圖庫，以及 JPEG／PNG 匯出，也都保留在這套工作流程裡。
 
-此頁介紹私有測試版。公開 Android 安裝檔仍可從 [v1.4.20 發布頁](https://github.com/marvinsir/leica-m-darkroom/releases/tag/v1.4.20) 下載。
+[v1.5.0 Android 預覽版](https://github.com/marvinsir/leica-m-darkroom/releases/tag/v1.5.0) 已開放下載，適用於 Android 10 以上的 ARM64 手機。穩定版可從 [v1.4.20 發布頁](https://github.com/marvinsir/leica-m-darkroom/releases/tag/v1.4.20) 下載。
 
 ## 日本語
 
@@ -30,4 +32,4 @@ Marvinです。長くフィルムで撮ってきて、シャッターを切っ�
 
 v1.5.0の開発プレビューでは、**40種類のオリジナルLUT**と、**13項目の調整・12種類のレシピ**を備えた「暗室の質感」を追加しました。色調を選んでから、粒子、ハレーション、ハイライトのにじみ、濃度、デジタルの質感、印画紙の階調を一枚ずつ調整できます。処理は端末内で完結します。対応RAWの現像、外部の `.cube` LUTの読み込み、複写したネガの反転、ホワイトバランス、トリミングと傾き補正、階調調整、深度を使ったぼけ、取り消し、履歴、JPEG・PNG書き出しも使えます。
 
-このページは非公開テスト版の紹介です。一般公開中のAndroid版は [v1.4.20のリリースページ](https://github.com/marvinsir/leica-m-darkroom/releases/tag/v1.4.20) から入手できます。
+[v1.5.0 Androidプレビュー版](https://github.com/marvinsir/leica-m-darkroom/releases/tag/v1.5.0)を公開しました。Android 10以降のARM64端末に対応します。安定版は [v1.4.20のリリースページ](https://github.com/marvinsir/leica-m-darkroom/releases/tag/v1.4.20) から入手できます。
