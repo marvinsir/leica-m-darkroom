@@ -16,6 +16,8 @@
 
 [Release notes / 正式版說明 / リリースノート](https://github.com/marvinsir/leica-m-darkroom/releases/tag/v1.5.0) · Previous release / 舊版 / 旧バージョン **v1.4.20**
 
+[Source update: Black-and-white paper tone / 原始碼更新：黑白相紙色調 / ソース更新：モノクロ印画紙の色調](docs/v1.5.0/Paper-Tone-Source-Update.md)
+
 ## Previous downloads · 舊版下載 · 旧バージョン v1.4.20
 
 **[Download the Android APK](https://github.com/marvinsir/leica-m-darkroom/releases/download/v1.4.20/Leica-M-Darkroom-1.4.20-arm64.apk)** · Android 10+ · ARM64
