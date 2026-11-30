@@ -1,5 +1,22 @@
 # Leica M Darkroom
 
+## M Private Darkroom v1.5.3 · Latest release · 最新版
+
+**[Download APK · 下載 APK · APKをダウンロード](https://github.com/marvinsir/leica-m-darkroom/releases/download/v1.5.3/M-Private-Darkroom-1.5.3-arm64.apk)** · Android 10+ · ARM64
+
+[Complete first-use guide · 完整功能指南 · はじめてのガイド](docs/v1.5.3/README.md) · [Release notes · 更新說明 · 更新内容](https://github.com/marvinsir/leica-m-darkroom/releases/tag/v1.5.3) · [Wiki](https://github.com/marvinsir/leica-m-darkroom/wiki/v1.5.3-Guide)
+
+Color Paper warmth and monochrome Paper tone work independently of Paper response. Clear editing history from Settings.
+
+彩色紙基暖度和黑白相紙色調可獨立調整，設定內可清空歷史紀錄。
+
+カラーとモノクロの紙の色調を個別に調整でき、設定から編集履歴を消去できます。
+
+| English | 繁體中文 | 日本語 |
+| --- | --- | --- |
+| [<img src="docs/v1.5.3/Poster-en.jpg" alt="English poster" width="260">](docs/v1.5.3/Poster-en.jpg) | [<img src="docs/v1.5.3/Poster-zh-TW.jpg" alt="繁體中文海報" width="260">](docs/v1.5.3/Poster-zh-TW.jpg) | [<img src="docs/v1.5.3/Poster-ja.jpg" alt="日本語ポスター" width="260">](docs/v1.5.3/Poster-ja.jpg) |
+
+
 ## M Private Darkroom v1.5.0 · 正式版 · 正式リリース
 
 **40 original film LUTs · 13 texture controls · 12 darkroom recipes**  
