@@ -1,8 +1,8 @@
 # Leica M Darkroom
 
-## M Private Darkroom 1.6.0 Preview
+## M Private Darkroom 1.6.0 · Official release · 正式版 · 正式リリース
 
-**[Download Preview APK · 下載測試版 · プレビュー版をダウンロード](https://github.com/marvinsir/leica-m-darkroom/releases/download/v1.6.0-preview/M-Private-Darkroom-1.6.0-preview-arm64.apk)** · [Source ZIP](https://github.com/marvinsir/leica-m-darkroom/releases/download/v1.6.0-preview/M-Private-Darkroom-1.6.0-source.zip) · [Pre-release](https://github.com/marvinsir/leica-m-darkroom/releases/tag/v1.6.0-preview)
+**[Download APK · 下載正式版 · APKをダウンロード](https://github.com/marvinsir/leica-m-darkroom/releases/download/v1.6.0/M-Private-Darkroom-1.6.0-arm64.apk)** · [Source ZIP](https://github.com/marvinsir/leica-m-darkroom/releases/download/v1.6.0/M-Private-Darkroom-1.6.0-source.zip) · [Release](https://github.com/marvinsir/leica-m-darkroom/releases/tag/v1.6.0)
 
 **[English](docs/v1.6.0/README.md#english) · [繁體中文](docs/v1.6.0/README.md#繁體中文) · [日本語](docs/v1.6.0/README.md#日本語)**　|　[Release notes · 更新說明 · 更新内容](docs/v1.6.0/Release-Notes.md)
 
@@ -16,9 +16,11 @@ RAW現像も、写真の色づくりも、ネガの反転もスマホで。無�
 | --- | --- | --- |
 | [<img src="docs/v1.6.0/Poster-en.jpg" width="260" alt="English poster">](docs/v1.6.0/Poster-en.jpg) | [<img src="docs/v1.6.0/Poster-zh-TW.jpg" width="260" alt="繁體中文海報">](docs/v1.6.0/Poster-zh-TW.jpg) | [<img src="docs/v1.6.0/Poster-ja.jpg" width="260" alt="日本語ポスター">](docs/v1.6.0/Poster-ja.jpg) |
 
-**Preview · Android 10+ · ARM64** — Separate history, device testing pending. 可與 1.5.3 並存，歷史獨立，尚待真機測試。1.5.3と併用可能。編集履歴は別管理で、実機検証は未完了です。
+> Same signed build as 1.6.0 Preview. No reinstall needed. The app label still includes Preview. · 與 1.6.0 Preview 為同一簽章版本，已安裝者無須重裝，名稱仍含 Preview。 · 1.6.0 Previewと同じ署名済みAPKです。再インストールは不要で、アプリ名にはPreviewが残ります。
 
-## M Private Darkroom v1.5.3 · Stable release · 正式版
+**Android 10+ · ARM64** — Separate history, device testing pending. 可與 1.5.3 並存，歷史獨立，尚待真機測試。1.5.3と併用可能。編集履歴は別管理で、実機検証は未完了です。
+
+## M Private Darkroom v1.5.3 · Previous release · 舊版 · 旧版
 
 **[Download APK · 下載 APK · APKをダウンロード](https://github.com/marvinsir/leica-m-darkroom/releases/download/v1.5.3/M-Private-Darkroom-1.5.3-arm64.apk)** · Android 10+ · ARM64
 
