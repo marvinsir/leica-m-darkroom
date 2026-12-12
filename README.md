@@ -1,6 +1,24 @@
 # Leica M Darkroom
 
-## M Private Darkroom v1.5.3 · Latest release · 最新版
+## M Private Darkroom 1.6.0 Preview
+
+**[Download Preview APK · 下載測試版 · プレビュー版をダウンロード](https://github.com/marvinsir/leica-m-darkroom/releases/download/v1.6.0-preview/M-Private-Darkroom-1.6.0-preview-arm64.apk)** · [Source ZIP](https://github.com/marvinsir/leica-m-darkroom/releases/download/v1.6.0-preview/M-Private-Darkroom-1.6.0-source.zip) · [Pre-release](https://github.com/marvinsir/leica-m-darkroom/releases/tag/v1.6.0-preview)
+
+**[English](docs/v1.6.0/README.md#english) · [繁體中文](docs/v1.6.0/README.md#繁體中文) · [日本語](docs/v1.6.0/README.md#日本語)**　|　[Release notes · 更新說明 · 更新内容](docs/v1.6.0/Release-Notes.md)
+
+Develop RAW files, explore 40 original LUTs and invert film negatives on your Android phone. Free, offline and ad-free. The new five-workspace editor adds redo, photo-based LUT previews and manual levels for monochrome negatives.
+
+把 RAW、相簿照片和翻拍的底片，帶進同一間手機暗房。免費、無廣告，全程離線。新版整合五個工作區，加入重做、照片 LUT 預覽與黑白負片手動黑白點。
+
+RAW現像も、写真の色づくりも、ネガの反転もスマホで。無料・広告なし、オフラインで使えます。5つの作業スペースに整理し、編集のやり直し、手持ちの写真でのLUT比較、モノクロネガの黒点・白点調整に対応しました。
+
+| English | 繁體中文 | 日本語 |
+| --- | --- | --- |
+| [<img src="docs/v1.6.0/Poster-en.jpg" width="260" alt="English poster">](docs/v1.6.0/Poster-en.jpg) | [<img src="docs/v1.6.0/Poster-zh-TW.jpg" width="260" alt="繁體中文海報">](docs/v1.6.0/Poster-zh-TW.jpg) | [<img src="docs/v1.6.0/Poster-ja.jpg" width="260" alt="日本語ポスター">](docs/v1.6.0/Poster-ja.jpg) |
+
+**Preview · Android 10+ · ARM64** — Separate history, device testing pending. 可與 1.5.3 並存，歷史獨立，尚待真機測試。1.5.3と併用可能。編集履歴は別管理で、実機検証は未完了です。
+
+## M Private Darkroom v1.5.3 · Stable release · 正式版
 
 **[Download APK · 下載 APK · APKをダウンロード](https://github.com/marvinsir/leica-m-darkroom/releases/download/v1.5.3/M-Private-Darkroom-1.5.3-arm64.apk)** · Android 10+ · ARM64
 
