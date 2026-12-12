@@ -1,4 +1,8 @@
-# M Private Darkroom 1.6.0 Preview
+# M Private Darkroom 1.6.0 · Official release · 正式版 · 正式リリース
+
+[Android APK](https://github.com/marvinsir/leica-m-darkroom/releases/download/v1.6.0/M-Private-Darkroom-1.6.0-arm64.apk) · [Source ZIP](https://github.com/marvinsir/leica-m-darkroom/releases/download/v1.6.0/M-Private-Darkroom-1.6.0-source.zip)
+
+> Same signed build as 1.6.0 Preview. No reinstall needed. The app label still includes Preview. · 與 1.6.0 Preview 為同一簽章版本，已安裝者無須重裝，名稱仍含 Preview。 · 1.6.0 Previewと同じ署名済みAPKです。再インストールは不要で、アプリ名にはPreviewが残ります。
 
 Android 10+ · ARM64 · English / 繁體中文 / 简体中文 / 日本語
 
@@ -10,7 +14,7 @@ Android 10+ · ARM64 · English / 繁體中文 / 简体中文 / 日本語
 
 1.6.0 把工具重新整理成顯影、LUT、調整、暗房和底片五個工作區。現在能逐步復原和重做，用自己的照片預覽 LUT，也能手動設定黑白負片的黑點與白點。
 
-**安裝提醒**　請選檔名含 preview 的 APK。可與 1.5.3 並存，不用解除安裝。兩版的歷史與設定各自獨立。真機測試尚未完成，歡迎回報手機型號、Android 版本與重現步驟。
+**安裝提醒**　已安裝 1.6.0 Preview 的使用者無須重裝。可與 1.5.3 並存，不用解除安裝。兩版的歷史與設定各自獨立。真機測試尚未完成，歡迎回報手機型號、Android 版本與重現步驟。
 
 ## English
 
@@ -20,7 +24,7 @@ For your first edit, tap **Import**, choose a familiar photo and try an M9-inspi
 
 Version 1.6.0 groups the tools into five workspaces. You can undo and redo individual edits, preview LUTs on your own photo and set black and white points manually when inverting monochrome negatives.
 
-**Installation** — Choose the APK with preview in its name. It installs alongside 1.5.3 with separate history and settings. Device testing is still pending. Please include your phone model, Android version and steps to reproduce any issue.
+**Installation** — If you already have 1.6.0 Preview, no reinstall is needed. It installs alongside 1.5.3 with separate history and settings. Device testing is still pending. Please include your phone model, Android version and steps to reproduce any issue.
 
 ## 日本語
 
@@ -30,4 +34,4 @@ Version 1.6.0 groups the tools into five workspaces. You can undo and redo indiv
 
 1.6.0では、撮影後の作業に合わせてツールを5つに整理しました。編集を一手ずつ元に戻したり、やり直したりできるほか、自分の写真でLUTを比較できます。モノクロネガの黒点と白点も手動で調整できるようになりました。
 
-**インストールについて**　ファイル名に preview が入ったAPKを選んでください。1.5.3を残したままインストールできます。編集履歴と設定は別々に保存されます。実機での検証はこれからです。不具合のご報告には、機種名、Androidのバージョン、操作手順を添えていただけると助かります。
+**インストールについて**　1.6.0 Previewをご利用の方は再インストール不要です。1.5.3を残したままインストールできます。編集履歴と設定は別々に保存されます。実機での検証はこれからです。不具合のご報告には、機種名、Androidのバージョン、操作手順を添えていただけると助かります。

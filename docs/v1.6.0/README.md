@@ -1,4 +1,8 @@
-# M Private Darkroom 1.6.0 Preview
+# M Private Darkroom 1.6.0 · Official release · 正式版 · 正式リリース
+
+[Android APK](https://github.com/marvinsir/leica-m-darkroom/releases/download/v1.6.0/M-Private-Darkroom-1.6.0-arm64.apk) · [Source ZIP](https://github.com/marvinsir/leica-m-darkroom/releases/download/v1.6.0/M-Private-Darkroom-1.6.0-source.zip)
+
+> Same signed build as 1.6.0 Preview. No reinstall needed. The app label still includes Preview. · 與 1.6.0 Preview 為同一簽章版本，已安裝者無須重裝，名稱仍含 Preview。 · 1.6.0 Previewと同じ署名済みAPKです。再インストールは不要で、アプリ名にはPreviewが残ります。
 
 [繁體中文](#繁體中文) · [English](#english) · [日本語](#日本語) · [Release notes](Release-Notes.md) · [GitHub Releases](https://github.com/marvinsir/leica-m-darkroom/releases)
 
@@ -62,7 +66,7 @@
 
 ---
 
-**Android 10+ · ARM64 · 1.6.0 Preview**  
+**Android 10+ · ARM64 · 1.6.0 · Official release · 正式版 · 正式リリース**  
 Separate install and history from 1.5.3. Device testing pending. · 可與 1.5.3 並存，歷史獨立，尚待真機測試。 · 1.5.3と併用できます。履歴は別管理です。実機検証は未完了です。
 
 [Report an issue · 回報問題 · 不具合を報告](https://github.com/marvinsir/leica-m-darkroom/issues) · [LUT design · 色表設計 · LUTの設計](https://github.com/marvinsir/leica-m-darkroom/wiki/Original-Film-LUT-Design)
