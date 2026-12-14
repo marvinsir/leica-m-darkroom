@@ -1,24 +1,29 @@
-# Leica M Darkroom
+# M Private Darkroom · M 私人暗房 · M プライベート暗室
 
-## M Private Darkroom 1.6.0 · Official release · 正式版 · 正式リリース
+**v1.6.1 · Android 10+ · ARM64**　 [Download APK · 下載正式版 · APKをダウンロード](https://github.com/marvinsir/leica-m-darkroom/releases/download/v1.6.1/M-Private-Darkroom-1.6.1-arm64.apk)　 [Source ZIP](https://github.com/marvinsir/leica-m-darkroom/releases/download/v1.6.1/M-Private-Darkroom-1.6.1-source.zip)　 [Release](https://github.com/marvinsir/leica-m-darkroom/releases/tag/v1.6.1)
 
-**[Download APK · 下載正式版 · APKをダウンロード](https://github.com/marvinsir/leica-m-darkroom/releases/download/v1.6.0/M-Private-Darkroom-1.6.0-arm64.apk)** · [Source ZIP](https://github.com/marvinsir/leica-m-darkroom/releases/download/v1.6.0/M-Private-Darkroom-1.6.0-source.zip) · [Release](https://github.com/marvinsir/leica-m-darkroom/releases/tag/v1.6.0)
+**[English](docs/v1.6.1/README.md#english) · [繁體中文](docs/v1.6.1/README.md#繁體中文) · [日本語](docs/v1.6.1/README.md#日本語)**　 [Release notes · 更新說明 · 更新内容](docs/v1.6.1/Release-Notes.md)　 [Wiki](https://github.com/marvinsir/leica-m-darkroom/wiki)
 
-**[English](docs/v1.6.0/README.md#english) · [繁體中文](docs/v1.6.0/README.md#繁體中文) · [日本語](docs/v1.6.0/README.md#日本語)**　|　[Release notes · 更新說明 · 更新内容](docs/v1.6.0/Release-Notes.md)
+Develop a RAW file, try M9-inspired color on a phone photo or turn a photographed negative into a positive. Compare 40 original LUTs or load your own `.cube`. Free, offline and ad-free. In 1.6.1, turn your phone sideways or open a foldable for a larger working view with a luminance or RGB histogram.
 
-Develop RAW files, explore 40 original LUTs and invert film negatives on your Android phone. Free, offline and ad-free. The new five-workspace editor adds redo, photo-based LUT previews and manual levels for monochrome negatives.
+顯影一張 RAW，替手機照片試試 M9 的色彩，或把翻拍的負片轉成正像。內建 40 款原創 LUT，也能載入自己的 `.cube`。免費、離線、無廣告。1.6.1 支援橫屏、摺疊螢幕與平板，左邊看照片、右邊調細節，還能對照亮度或 RGB 直方圖。
 
-把 RAW、相簿照片和翻拍的底片，帶進同一間手機暗房。免費、無廣告，全程離線。新版整合五個工作區，加入重做、照片 LUT 預覽與黑白負片手動黑白點。
+RAWを現像したり、スマホの写真でM9の色合いを試したり、複写したネガを反転したり。40種類のオリジナルLUTに加え、手持ちの `.cube` も使えます。無料・広告なし、オフラインで動作します。1.6.1では横画面や折りたたみ端末、タブレットで写真とツールを並べ、輝度やRGBのヒストグラムを確認できます。
 
-RAW現像も、写真の色づくりも、ネガの反転もスマホで。無料・広告なし、オフラインで使えます。5つの作業スペースに整理し、編集のやり直し、手持ちの写真でのLUT比較、モノクロネガの黒点・白点調整に対応しました。
+> **Upgrading? Keep the old app.** 1.6.1 installs separately. Old projects stay in the old app. Tap M to check for build 40.  
+> **請保留舊版。** 1.6.1 獨立安裝，歷史專案留在舊版。點 M 圖示確認組建 40。  
+> **旧版は残しておいてください。** 1.6.1は別アプリとしてインストールされます。編集履歴は旧版に残ります。Mアイコンでビルド40をご確認ください。
 
 | English | 繁體中文 | 日本語 |
 | --- | --- | --- |
-| [<img src="docs/v1.6.0/Poster-en.jpg" width="260" alt="English poster">](docs/v1.6.0/Poster-en.jpg) | [<img src="docs/v1.6.0/Poster-zh-TW.jpg" width="260" alt="繁體中文海報">](docs/v1.6.0/Poster-zh-TW.jpg) | [<img src="docs/v1.6.0/Poster-ja.jpg" width="260" alt="日本語ポスター">](docs/v1.6.0/Poster-ja.jpg) |
+| [<img src="docs/v1.6.1/Poster-en.jpg" width="260" alt="English poster">](docs/v1.6.1/Poster-en.jpg) | [<img src="docs/v1.6.1/Poster-zh-TW.jpg" width="260" alt="繁體中文海報">](docs/v1.6.1/Poster-zh-TW.jpg) | [<img src="docs/v1.6.1/Poster-ja.jpg" width="260" alt="日本語ポスター">](docs/v1.6.1/Poster-ja.jpg) |
 
-> Same signed build as 1.6.0 Preview. No reinstall needed. The app label still includes Preview. · 與 1.6.0 Preview 為同一簽章版本，已安裝者無須重裝，名稱仍含 Preview。 · 1.6.0 Previewと同じ署名済みAPKです。再インストールは不要で、アプリ名にはPreviewが残ります。
+[First edit · 第一次修圖 · 最初の一枚](docs/v1.6.1/README.md)　 [SHA-256](docs/v1.6.1/SHA256SUMS.txt)　 [Previous release · 舊版 · 旧版 1.6.0](https://github.com/marvinsir/leica-m-darkroom/releases/tag/v1.6.0)
 
-**Android 10+ · ARM64** — Separate history, device testing pending. 可與 1.5.3 並存，歷史獨立，尚待真機測試。1.5.3と併用可能。編集履歴は別管理で、実機検証は未完了です。
+Independent project by Marvin. No affiliation with Leica Camera AG. Poster scenes are illustrative. · 獨立開發，海報為示意圖。 · 個人開発のアプリです。ポスターはイメージです。
+
+<details>
+<summary>Earlier versions · 早期版本 · 過去のバージョン</summary>
 
 ## M Private Darkroom v1.5.3 · Previous release · 舊版 · 旧版
 
@@ -134,6 +139,8 @@ Marvinです。90年代の終わり頃からゲーム開発に携わり、その
 
 チャコールブラックの画面に、F5.6書体とMをかたどったアイコンを採用しています。Android 10以降のARM64端末に対応。表示言語は日本語、英語、繁体字中国語、簡体字中国語です。[GitHubのリリースページ](https://github.com/marvinsir/leica-m-darkroom/releases/tag/v1.4.20)
 
+
+</details>
 
 ## Recommended LUTs · 推薦色表 · おすすめLUT
 
