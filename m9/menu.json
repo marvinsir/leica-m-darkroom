@@ -1,0 +1,457 @@
+{
+  "WB shift": {
+    "zh-Hant": "白平衡偏移",
+    "zh-Hans": "白平衡偏移",
+    "ja": "WB微調整"
+  },
+  "G ": {
+    "zh-Hant": "綠",
+    "zh-Hans": "绿",
+    "ja": "緑"
+  },
+  "M ": {
+    "zh-Hant": "品紅",
+    "zh-Hans": "品红",
+    "ja": "マゼンタ"
+  },
+  "B ": {
+    "zh-Hant": "冷",
+    "zh-Hans": "冷",
+    "ja": "寒色"
+  },
+  "A ": {
+    "zh-Hant": "暖",
+    "zh-Hans": "暖",
+    "ja": "暖色"
+  },
+  "Pixel mapping": {
+    "zh-Hant": "壞點修正",
+    "zh-Hans": "坏点屏蔽",
+    "ja": "ピクセルマッピング"
+  },
+  "Run mapping": {
+    "zh-Hant": "檢測壞點",
+    "zh-Hans": "检测坏点",
+    "ja": "検出開始"
+  },
+  "Done: +": {
+    "zh-Hant": "完成:新增",
+    "zh-Hans": "完成:新增",
+    "ja": "完了：追加 "
+  },
+  "Failed: read error": {
+    "zh-Hant": "失敗:讀取錯誤",
+    "zh-Hans": "失败:读取错误",
+    "ja": "読込エラー"
+  },
+  "Failed: bad format": {
+    "zh-Hant": "失敗:格式不對",
+    "zh-Hans": "失败:格式不对",
+    "ja": "形式エラー"
+  },
+  "Failed: no memory": {
+    "zh-Hant": "失敗:記憶體不足",
+    "zh-Hans": "失败:内存不足",
+    "ja": "メモリ不足"
+  },
+  "Failed: need 3 DNG": {
+    "zh-Hant": "失敗:無3張DNG",
+    "zh-Hans": "失败:无3张DNG",
+    "ja": "DNGが3枚必要です"
+  },
+  "Failed: card write": {
+    "zh-Hant": "失敗:寫卡錯誤",
+    "zh-Hans": "失败:写卡错误",
+    "ja": "カード書込エラー"
+  },
+  "Pixel mapping: detect": {
+    "zh-Hant": "壞點屏蔽 · 檢測壞點",
+    "zh-Hans": "坏点屏蔽 · 检测坏点",
+    "ja": "欠陥画素の検出"
+  },
+  "Detecting pixels\nPlease wait ~10 s": {
+    "zh-Hant": "正在檢測壞點\n請稍候, 約 10 秒",
+    "zh-Hans": "正在检测坏点\n请稍候, 约 10 秒",
+    "ja": "検出中です\n約10秒お待ちください"
+  },
+  "Done: ": {
+    "zh-Hant": "完成: 共 ",
+    "zh-Hans": "完成: 共 ",
+    "ja": "完了：合計 "
+  },
+  "OK": {
+    "zh-Hant": "好的",
+    "zh-Hans": "好的",
+    "ja": "OK"
+  },
+  "Retry": {
+    "zh-Hant": "重新檢測",
+    "zh-Hans": "重新检测",
+    "ja": "再試行"
+  },
+  " pts": {
+    "zh-Hant": "點",
+    "zh-Hans": "点",
+    "ja": " 点"
+  },
+  "SET to save": {
+    "zh-Hant": "SET 確定",
+    "zh-Hans": "SET 确定",
+    "ja": "SETで保存"
+  },
+  "View only": {
+    "zh-Hant": "只看",
+    "zh-Hans": "只看",
+    "ja": "表示のみ"
+  },
+  "WB": {
+    "zh-Hant": "白平衡",
+    "zh-Hans": "白平衡",
+    "ja": "ホワイトバランス"
+  },
+  "EV": {
+    "zh-Hant": "曝光補償",
+    "zh-Hans": "曝光补偿",
+    "ja": "露出補正"
+  },
+  "Format": {
+    "zh-Hant": "儲存格式",
+    "zh-Hans": "保存格式",
+    "ja": "記録形式"
+  },
+  "Shutter": {
+    "zh-Hant": "快門速度",
+    "zh-Hans": "快门速度",
+    "ja": "シャッター速度"
+  },
+  "DNG+fine": {
+    "zh-Hant": "DNG+JPG",
+    "zh-Hans": "DNG+JPG",
+    "ja": "DNG+FINE"
+  },
+  "DNG+bas.": {
+    "zh-Hant": "DNG+JPG",
+    "zh-Hans": "DNG+JPG",
+    "ja": "DNG+BASIC"
+  },
+  " pixels\nOnly new photos are fixed\nTable on card: PIXMAP.BIN": {
+    "zh-Hant": " 點\n只修之後拍的照片\n壞點表存在卡上 PIXMAP.BIN",
+    "zh-Hans": " 点\n只修之后拍的照片\n坏点表存在卡上 PIXMAP.BIN",
+    "ja": " 点\n以降の撮影分に適用\nカードに保存：PIXMAP.BIN"
+  },
+  "Failed: shots not OK": {
+    "zh-Hant": "失敗:照片不達標",
+    "zh-Hans": "失败:照片不达标",
+    "ja": "画像を確認してください"
+  },
+  "Battery": {
+    "zh-Hant": "電池",
+    "zh-Hans": "电池",
+    "ja": "バッテリー"
+  },
+  "Shots left": {
+    "zh-Hant": "可拍",
+    "zh-Hans": "可拍",
+    "ja": "撮影可能枚数"
+  },
+  "pcs.": {
+    "zh-Hant": "張",
+    "zh-Hans": "张",
+    "ja": "枚"
+  },
+  "Histogram  ": {
+    "zh-Hant": "直方圖",
+    "zh-Hans": "直方图",
+    "ja": "ヒストグラム"
+  },
+  "Exposure · File": {
+    "zh-Hant": "曝光與檔案",
+    "zh-Hans": "曝光 · 文件",
+    "ja": "露出・ファイル"
+  },
+  "Capture": {
+    "zh-Hant": "拍攝",
+    "zh-Hans": "拍摄",
+    "ja": "撮影情報"
+  },
+  "Film simulation": {
+    "zh-Hant": "底片模擬",
+    "zh-Hans": "胶片模拟",
+    "ja": "フィルムシミュレーション"
+  },
+  "Image quality": {
+    "zh-Hant": "畫質設定",
+    "zh-Hans": "画质设置",
+    "ja": "画質設定"
+  },
+  "MENU: back": {
+    "zh-Hant": "MENU 返回",
+    "zh-Hans": "MENU 返回",
+    "ja": "MENU 戻る"
+  },
+  "JPG only, DNG unchanged": {
+    "zh-Hant": "只影響 JPG, DNG 不變",
+    "zh-Hans": "只影响 JPG, DNG 不变",
+    "ja": "JPEGのみ。DNGは変更なし"
+  },
+  "Negative": {
+    "zh-Hant": "負片",
+    "zh-Hans": "负片",
+    "ja": "ネガ"
+  },
+  "Medium": {
+    "zh-Hant": "中",
+    "zh-Hans": "中",
+    "ja": "中"
+  },
+  "Y M D": {
+    "zh-Hant": "年月日",
+    "zh-Hans": "年月日",
+    "ja": "年月日"
+  },
+  "Y M": {
+    "zh-Hant": "年月",
+    "zh-Hans": "年月",
+    "ja": "年月"
+  },
+  "M D": {
+    "zh-Hant": "月日",
+    "zh-Hans": "月日",
+    "ja": "月日"
+  },
+  "M D time": {
+    "zh-Hant": "月日時",
+    "zh-Hans": "月日时",
+    "ja": "月日時"
+  },
+  "About": {
+    "zh-Hant": "關於",
+    "zh-Hans": "关于",
+    "ja": "製品情報"
+  },
+  "Free, open source, unofficial": {
+    "zh-Hant": "開源免費 · 非官方韌體",
+    "zh-Hans": "开源免费 · 非官方固件",
+    "ja": "非公式・無償・オープンソース"
+  },
+  "Author": {
+    "zh-Hant": "作者",
+    "zh-Hans": "作者",
+    "ja": "作者"
+  },
+  "Enhanced AWB": {
+    "zh-Hant": "AWB 矯正",
+    "zh-Hans": "AWB 矫正",
+    "ja": "AWB微調整"
+  },
+  "DR optimizer": {
+    "zh-Hant": "動態範圍優化",
+    "zh-Hans": "动态范围优化",
+    "ja": "Dレンジ最適化"
+  },
+  "INFO layout": {
+    "zh-Hant": "INFO 畫面配置",
+    "zh-Hans": "INFO 页布局",
+    "ja": "INFO画面設定"
+  },
+  "High ISO NR": {
+    "zh-Hant": "高 ISO 降噪",
+    "zh-Hans": "高 ISO 降噪",
+    "ja": "高感度ノイズ低減"
+  },
+  "Film look": {
+    "zh-Hant": "底片風格",
+    "zh-Hans": "胶片风格",
+    "ja": "フィルム調"
+  },
+  "Grain effect": {
+    "zh-Hant": "顆粒效果",
+    "zh-Hans": "颗粒效果",
+    "ja": "粒状感"
+  },
+  "Date print": {
+    "zh-Hant": "日期列印",
+    "zh-Hans": "日期水印",
+    "ja": "日付写し込み"
+  },
+  "Enhanced": {
+    "zh-Hant": "增強",
+    "zh-Hans": "增强",
+    "ja": "強め"
+  },
+  "Heavy": {
+    "zh-Hant": "強",
+    "zh-Hans": "强",
+    "ja": "強"
+  },
+  "DR": {
+    "zh-Hant": "動態優化",
+    "zh-Hans": "动态优化",
+    "ja": "Dレンジ"
+  },
+  "AWB+": {
+    "zh-Hant": "AWB 矯正",
+    "zh-Hans": "AWB 矫正",
+    "ja": "AWB微調整"
+  },
+  "Grain": {
+    "zh-Hant": "顆粒效果",
+    "zh-Hans": "颗粒效果",
+    "ja": "粒状感"
+  },
+  "High quality JPG": {
+    "zh-Hant": "高畫質 JPEG",
+    "zh-Hans": "高画质 JPEG",
+    "ja": "高画質JPEG"
+  },
+  "Up/down, wheel: letter   L/R: move": {
+    "zh-Hant": "上下鍵或滾輪 換字符  左右鍵 移動",
+    "zh-Hans": "上下键或滚轮 换字符  左右键 移动",
+    "ja": "上下・ダイヤルで選択　左右で移動"
+  },
+  "SET: save   MENU: cancel": {
+    "zh-Hant": "SET 儲存  MENU 取消",
+    "zh-Hans": "SET 保存  MENU 取消",
+    "ja": "SET 保存　MENU 取消"
+  },
+  "C mode": {
+    "zh-Hant": "C 檔",
+    "zh-Hans": "C 档",
+    "ja": "Cモード"
+  },
+  "Save current": {
+    "zh-Hant": "儲存目前設定",
+    "zh-Hans": "保存当前设置",
+    "ja": "現在の設定を保存"
+  },
+  "Profile": {
+    "zh-Hant": "個人設定",
+    "zh-Hans": "个人设定",
+    "ja": "ユーザー設定"
+  },
+  "Snapshot": {
+    "zh-Hant": "快拍",
+    "zh-Hans": "快拍",
+    "ja": "スナップ"
+  },
+  "Quick controls": {
+    "zh-Hant": "快速設定",
+    "zh-Hans": "快捷操作",
+    "ja": "クイック設定"
+  },
+  "DELETE panel": {
+    "zh-Hant": "DELETE 快調面板",
+    "zh-Hans": "DELETE 快调面板",
+    "ja": "DELETEパネル"
+  },
+  "Saving failed\nCheck the SD card": {
+    "zh-Hant": "儲存失敗\n請檢查 SD 卡",
+    "zh-Hans": "保存失败\n请检查 SD 卡",
+    "ja": "保存できません\nカードを確認してください"
+  },
+  "Self-timer mode": {
+    "zh-Hant": "自拍檔",
+    "zh-Hans": "自拍档",
+    "ja": "セルフタイマーモード"
+  },
+  "Hold DELETE": {
+    "zh-Hant": "按住 DELETE 打開",
+    "zh-Hans": "按住 DELETE 打开",
+    "ja": "DELETE長押し"
+  },
+  "Lens cap on, dial to 1/30 s\nReady: 3 shots by itself": {
+    "zh-Hant": "蓋上鏡頭蓋\n快門轉盤轉到 1/30\n相機會自動拍 3 張",
+    "zh-Hans": "盖上镜头盖\n快门转盘转到 1/30\n相机会自动拍 3 张",
+    "ja": "レンズキャップを装着し\nシャッター速度を1/30秒に設定\n自動で3枚撮影します"
+  },
+  "Ready": {
+    "zh-Hant": "準備好了",
+    "zh-Hans": "准备好了",
+    "ja": "準備完了"
+  },
+  "Cancel": {
+    "zh-Hant": "取消",
+    "zh-Hans": "取消",
+    "ja": "キャンセル"
+  },
+  "\nCheck the lens cap, Retry": {
+    "zh-Hant": "\n請蓋緊鏡頭蓋, 再檢測一次",
+    "zh-Hans": "\n请盖紧镜头盖, 再检测一次",
+    "ja": "\nキャップを確認し再試行"
+  },
+  "Taking picture 1 of 3\nLeave the lens cap on": {
+    "zh-Hant": "正在自動拍攝\n第 1 張, 共 3 張\n請不要取下鏡頭蓋",
+    "zh-Hans": "正在自动拍摄\n第 1 张, 共 3 张\n请不要取下镜头盖",
+    "ja": "自動撮影中　1/3枚\nキャップを外さないでください"
+  },
+  "Taking picture 2 of 3\nLeave the lens cap on": {
+    "zh-Hant": "正在自動拍攝\n第 2 張, 共 3 張\n請不要取下鏡頭蓋",
+    "zh-Hans": "正在自动拍摄\n第 2 张, 共 3 张\n请不要取下镜头盖",
+    "ja": "自動撮影中　2/3枚\nキャップを外さないでください"
+  },
+  "Taking picture 3 of 3\nLeave the lens cap on": {
+    "zh-Hant": "正在自動拍攝\n第 3 張, 共 3 張\n請不要取下鏡頭蓋",
+    "zh-Hans": "正在自动拍摄\n第 3 张, 共 3 张\n请不要取下镜头盖",
+    "ja": "自動撮影中　3/3枚\nキャップを外さないでください"
+  },
+  "Set the shutter dial\nto 1/30 s, then Ready": {
+    "zh-Hant": "快門轉盤不在 1/30\n請轉到 1/30\n再選準備好了",
+    "zh-Hans": "快门转盘不在 1/30\n请转到 1/30\n再选准备好了",
+    "ja": "シャッター速度を1/30秒に設定し\n準備完了を選んでください"
+  },
+  "Set the main switch\nto S, then Ready": {
+    "zh-Hant": "主開關不在 S\n請撥到 S\n再選準備好了",
+    "zh-Hans": "主开关不在 S\n请拨到 S\n再选准备好了",
+    "ja": "メインスイッチをSに合わせ\n準備完了を選んでください"
+  },
+  "Switch exposure bracketing\noff first": {
+    "zh-Hant": "包圍曝光開著\n請先在 SET 裡關閉",
+    "zh-Hans": "包围曝光开着\n请先在 SET 里关闭",
+    "ja": "SETでオートブラケットを\n解除してください"
+  },
+  "Failed: no picture\nCheck battery and SD card": {
+    "zh-Hant": "失敗:沒有拍成\n請檢查電池和 SD 卡",
+    "zh-Hans": "失败:没有拍成\n请检查电池和 SD 卡",
+    "ja": "撮影できません\n電池とカードを確認してください"
+  },
+  "Use current": {
+    "zh-Hant": "使用目前設定",
+    "zh-Hans": "使用当前配置",
+    "ja": "現在の設定を使用"
+  },
+  "Timer": {
+    "zh-Hant": "自拍檔",
+    "zh-Hans": "自拍档",
+    "ja": "セルフタイマー"
+  },
+  "Saved settings": {
+    "zh-Hant": "已存設定",
+    "zh-Hans": "已存配置",
+    "ja": "保存した設定"
+  },
+  "C mode saved\nUsed when the switch is at C": {
+    "zh-Hant": "已存為 C 檔\n撥到 C 就用這套設定",
+    "zh-Hans": "已存为 C 档\n拨到 C 就用这套设置",
+    "ja": "Cモードに保存しました\nCに切り替えると適用されます"
+  },
+  "Self-timer saved\nUsed at the self-timer position\nReleases at once, no countdown": {
+    "zh-Hant": "已存為自拍檔\n撥到自拍檔就用這套設定\n按快門直接拍 不倒計時",
+    "zh-Hans": "已存为自拍档\n拨到自拍档就用这套设置\n按快门直接拍 不倒计时",
+    "ja": "セルフタイマーに保存しました\n切り替えると適用されます\nタイマーなしで撮影します"
+  },
+  "Functions": {
+    "zh-Hant": "選擇功能",
+    "zh-Hans": "选择功能",
+    "ja": "機能選択"
+  },
+  "Exposure fix": {
+    "zh-Hant": "拍攝後亮度修正",
+    "zh-Hans": "拍摄后亮度校正",
+    "ja": "撮影後の明るさ補正"
+  },
+  "Exp. fix": {
+    "zh-Hant": "亮度修正",
+    "zh-Hans": "亮度校正",
+    "ja": "明るさ補正"
+  }
+}
