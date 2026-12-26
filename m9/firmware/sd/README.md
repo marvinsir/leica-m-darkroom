@@ -1,3 +1,9 @@
+**[0.3 · Marvin About screen and SD-card simulation results](../ABOUT-SD.md)**
+
+Experimental for M9 and M-E (Typ 220). No hardware verification. The SD experiments are separate from the 0.3 firmware.
+
+---
+
 # SD-card look loader — stage 1 (research; not installed in camera)
 
 This directory contains an offline converter and a strict reference parser for **M9L1**,
@@ -128,5 +134,5 @@ overhead), but camera RAM must not scale with number of files. Fixed-neutral
 approximation is sRGB-referred, AdobeRGB is not calibrated. 6,739 C/Python host
 cases passed, covering bounded reads, all single-byte-position bit corruptions,
 malformed headers with valid recalculated CRC, malformed words, and fallback.
-No physical test or Blackfin loader yet. The existing 0.2 UPD itself is not
+No physical test or installed Blackfin loader yet. The existing 0.2 UPD itself is not
 modified by this research.

@@ -1,5 +1,7 @@
 # M9 · Private Darkroom Edition
 
+[Experimental firmware 0.3 · 版權頁、SD 卡模擬與公開致謝](firmware/ABOUT-SD.md) · M9 / M-E (Typ 220) · 尚無真機驗證，外置色表不在固件內。
+
 **Desktop preview 0.1 · 桌面預覽 · デスクトップ版プレビュー**  
 [Download M9-Darkroom.html](https://github.com/marvinsir/leica-m-darkroom/raw/refs/heads/main/m9/M9-Darkroom.html) · [Menu glossary](menu.json) · [Original LUT design](../docs/v1.5.0/LUT-Design.md)
 

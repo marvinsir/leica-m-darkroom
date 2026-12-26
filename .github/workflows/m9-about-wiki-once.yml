@@ -1,0 +1,44 @@
+name: Publish M9 Darkroom 0.3 credits and simulator results
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/m9-about-wiki-once.yml']
+permissions:
+  contents: write
+jobs:
+  publish:
+    if: github.repository == 'marvinsir/leica-m-darkroom' && github.event.before == '7e82594a98dd45376e67e4303be02c3543de9b0e'
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: Append research link and credits
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh auth setup-git --hostname github.com
+          git clone --depth 1 https://github.com/marvinsir/leica-m-darkroom.wiki.git wiki
+          cd wiki
+          test -f M9-Darkroom-Edition.md
+          if grep -Fq 'Marvin About 0.3' M9-Darkroom-Edition.md; then exit 0; fi
+          cat >> M9-Darkroom-Edition.md <<'DOC'
+
+          ## Marvin About 0.3 · 版權頁與 SD 卡研究
+
+          [完整測試記錄、來源和重現步驟](https://github.com/marvinsir/leica-m-darkroom/blob/main/m9/firmware/ABOUT-SD.md)
+
+          ![320 × 240 模擬器截圖](https://raw.githubusercontent.com/marvinsir/leica-m-darkroom/main/m9/firmware/Marvin-About.png)
+
+          M Private Darkroom 0.3 使用 App 的 M 圖標與 © 2026 Marvin (marvinsir) 署名。包長 9,555,428 bytes，PROCESS 餘 412 bytes。關閉、CCD、800T 保留，5207 從 0.2 起由 CCD 取代。
+
+          BF547 模擬通過 About 顯示、S / C 切換、退出及簡中介面 17 張畫面檢查。模擬 SD 更新 0.2 → 0.3、0.3 → 原廠 1.216 均通過分區比對，重新啟動後可顯示 MENU。 這是非官方技術測試版，尚未在 M9 或 CCD 版 M-E (Typ 220) 實機驗證，無法保證更新或復原。其他機型不在測試範圍。
+
+          SD 卡模擬與八款色表的 JPEG 模擬編碼分開進行。0.3 無法從卡中選擇或載入色表，也不能直接使用 .M9F 或 .cube。Silver Gelatin 僅供試驗。
+
+          感謝 [LiJianle 與貢獻者](https://github.com/LiJianle/leica-m9) 公開 M9 基底、模擬器與色彩研究，感謝 [ZexinLiu725](https://github.com/ZexinLiu725/leica-m9-film) 的 FS01 及載入器研究，以及 Sora Sagano 的 F5.6 字體。各項權利均由原權利人保留。
+          DOC
+          git add -- M9-Darkroom-Edition.md
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'Document Marvin About 0.3, M9 simulation scope and research credits'
+          git push origin HEAD
+          git fetch origin HEAD
+          git show FETCH_HEAD:M9-Darkroom-Edition.md | grep -F 'Marvin About 0.3'

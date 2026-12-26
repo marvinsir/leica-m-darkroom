@@ -1,0 +1,30 @@
+{
+  "reference_archive": 4194048,
+  "candidate_archive": 4193892,
+  "ranges": {
+    "CONFIRM": {
+      "reference_span": 112,
+      "covered_by_step141_patches": 112
+    },
+    "REG_DATA": {
+      "reference_span": 560,
+      "covered_by_step141_patches": 560
+    },
+    "REG_PATCH": {
+      "reference_span": 588,
+      "covered_by_step141_patches": 586
+    },
+    "REG_READ": {
+      "reference_span": 408,
+      "covered_by_step141_patches": 406
+    },
+    "REG_SCAN": {
+      "reference_span": 552,
+      "covered_by_step141_patches": 551
+    },
+    "REG_SET": {
+      "reference_span": 540,
+      "covered_by_step141_patches": 538
+    }
+  }
+}

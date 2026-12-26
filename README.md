@@ -22,11 +22,13 @@ RAWを現像したり、スマホの写真でM9の色合いを試したり、複
 
 Independent project by Marvin. No affiliation with Leica Camera AG. Poster scenes are illustrative. · 獨立開發，海報為示意圖。 · 個人開発のアプリです。ポスターはイメージです。
 
-### [M9 · Private Darkroom Edition 0.1](m9/README.md)
+### [M9 · Private Darkroom Edition](m9/README.md)
 
-[Offline desktop preview · 離線桌面預覽 · PC用プレビュー](https://github.com/marvinsir/leica-m-darkroom/raw/refs/heads/main/m9/M9-Darkroom.html) · [Guide · 使用指南 · 使い方](m9/Guide.md)
+[Offline desktop preview 0.1 · 離線桌面預覽 · PC用プレビュー](https://github.com/marvinsir/leica-m-darkroom/raw/refs/heads/main/m9/M9-Darkroom.html) · [Guide · 使用指南 · 使い方](m9/Guide.md)
 
-[Hardware-test firmware candidate · 真機候選測試版](m9/firmware/README.md) (separate build; hardware compatibility unverified).
+[Firmware 0.3 · Marvin 版權頁及 SD 卡研究](m9/firmware/ABOUT-SD.md) · [Build history](m9/firmware/README.md)
+
+M9 / M-E (Typ 220) only. No physical camera validation. SD-card look selection is a separate experiment. 感謝 [ZexinLiu725](https://github.com/ZexinLiu725/leica-m9-film) 分享 FS01 與載入器研究。
 
 Compare eight original LUTs in four languages. 在電腦上比較八款原創色表，支援繁中、簡中、日文與英文。這是獨立預覽，不能刷機。カメラ用ファームウェアは含まれていません。
 

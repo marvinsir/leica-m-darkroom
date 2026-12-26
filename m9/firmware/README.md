@@ -1,3 +1,9 @@
+**[0.3 · Marvin About screen and SD-card simulation results](ABOUT-SD.md)**
+
+Experimental for M9 and M-E (Typ 220). No hardware verification. The SD experiments are separate from the 0.3 firmware.
+
+---
+
 # Hardware-test candidate 0.1
 **Experimental build for Leica M9 and M-E (Typ 220). No physical camera validation.**
 
