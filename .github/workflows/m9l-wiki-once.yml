@@ -1,0 +1,40 @@
+name: Document SD LUT research and targeted 0.2 simulator results
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/m9l-wiki-once.yml']
+permissions:
+  contents: write
+jobs:
+  publish:
+    if: github.repository == 'marvinsir/leica-m-darkroom' && github.event.before == 'a23535d29fe8356d9d793d52dccf428294566e26'
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: Append research link and credits
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh auth setup-git --hostname github.com
+          git clone --depth 1 https://github.com/marvinsir/leica-m-darkroom.wiki.git wiki
+          cd wiki
+          test -f M9-Darkroom-Edition.md
+          ! grep -Fq 'M9L1 SD-card colour files' M9-Darkroom-Edition.md
+          cat >> M9-Darkroom-Edition.md <<'DOC'
+
+          ## M9L1 SD-card colour files — research only
+
+          [Format specification, host converter, C validator and sample bank](https://github.com/marvinsir/leica-m-darkroom/tree/main/m9/firmware/sd)
+
+          第一階段採用原生 9×13×13 YCbCr 色彩修正表，每個外部文件 6,152 bytes，不擴展 PROCESS 的 412 bytes 上限。八款測試文件已生成，七款通過合成樣本色彩擬合門檻，Silver Gelatin 僅供研究。文件解析與負面測試已完成。相機內載入器、菜單選擇、實機驗證尚未完成。現有固件不能直接識別 M9L。
+
+          0.2 targeted simulator results: [JPEG and dual-output](https://github.com/marvinsir/leica-m-darkroom/actions/runs/51994803875) and [upgrade / rollback](https://github.com/marvinsir/leica-m-darkroom/actions/runs/51994747799) passed. Physical camera tests and full suite remain unverified.
+
+          Thanks again to [LiJianle and contributors](https://github.com/LiJianle/leica-m9) for CMODE.BIN SD file handling and the documented native YCbCr correction path. No Leica Camera AG affiliation.
+          DOC
+          git add -- M9-Darkroom-Edition.md
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'Add M9L research specification and targeted simulator test results'
+          git push origin HEAD
+          git fetch origin HEAD
+          git show FETCH_HEAD:M9-Darkroom-Edition.md | grep -F 'M9L1 SD-card colour files'
