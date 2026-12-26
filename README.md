@@ -26,6 +26,8 @@ Independent project by Marvin. No affiliation with Leica Camera AG. Poster scene
 
 [Offline desktop preview · 離線桌面預覽 · PC用プレビュー](https://github.com/marvinsir/leica-m-darkroom/raw/refs/heads/main/m9/M9-Darkroom.html) · [Guide · 使用指南 · 使い方](m9/Guide.md)
 
+[Hardware-test firmware candidate · 真機候選測試版](m9/firmware/README.md) (separate build; hardware compatibility unverified).
+
 Compare eight original LUTs in four languages. 在電腦上比較八款原創色表，支援繁中、簡中、日文與英文。這是獨立預覽，不能刷機。カメラ用ファームウェアは含まれていません。
 
 感謝 [LiJianle 與 Leica M9 Pro Max 貢獻者](https://github.com/LiJianle/leica-m9/tree/99ecaaff2a126c9a1a3ba75ef2236b4cc31b76e3) 公開 M9 選單、模擬器與色彩研究。Thank you for sharing your work. [Credits · 致謝 · 謝辞](m9/README.md#acknowledgements--公開致謝--謝辞)

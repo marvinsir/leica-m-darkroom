@@ -17,3 +17,12 @@ python m9/firmware/build_candidate.py --upstream path/to/leica-m9 --base M9-2_01
 ## Credits
 
 Thanks to [LiJianle and the Leica M9 Pro Max contributors](https://github.com/LiJianle/leica-m9) for the upstream firmware research, tools and documented validation. The upstream [MIT license](../Upstream-MIT.txt) remains included. Thanks to Sora Sagano for F5.6 (SIL OFL 1.1). Leica's original firmware and trademarks remain the property of their respective owners. Independent experimental work by Marvin, unaffiliated with Leica Camera AG or the upstream developers.
+
+## Candidate 0.1 build result
+
+[Build report and temporary artifact](https://github.com/marvinsir/leica-m-darkroom/actions/runs/51992104989/artifacts/17928934119) (seven-day retention; candidate can be rebuilt with the exact inputs above).
+
+- `M9-3_001.UPD`, 9,555,428 bytes, SHA-256 `fe88f57c8f6a2089579617d8fbb64dcd98a0d871aeb3735ba1eee4a724030fb7`.
+- Both font tables have 67 F5.6 substitutions with original metrics preserved. 32 Japanese translations added; two Chinese entries improved. Other translations were omitted for width or missing-glyph concerns.
+- PWAD/TRANS/UPD round-trip identical, CRC valid. Only GUI/FONT1, GUI/FONT2 and GUI/TRANS differ from upstream. The buffer before the grain/date area has 13,568 bytes remaining.
+- Physical camera and full upstream suite unverified.
