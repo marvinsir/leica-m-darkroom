@@ -1,0 +1,43 @@
+name: Add hardware test candidate to Wiki
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/m9-hardware-wiki-once.yml']
+permissions:
+  contents: write
+jobs:
+  publish:
+    if: github.repository == 'marvinsir/leica-m-darkroom' && github.event.before == 'b9480e8ea871641c5b85e9e67b6d5272b7ecaf95'
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: Add hardware candidate and credits without replacing desktop guide
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          gh auth setup-git --hostname github.com
+          git clone --depth 1 https://github.com/marvinsir/leica-m-darkroom.wiki.git wiki
+          cd wiki
+          test -f M9-Darkroom-Edition.md
+          test -f Home.md
+          ! grep -Fq 'M9-3_001.UPD' M9-Darkroom-Edition.md
+          cat >> M9-Darkroom-Edition.md <<'DOC'
+
+          ## Hardware-test candidate 0.1 / 實機測試固件 / 実機検証用候補
+
+          **M9-3_001.UPD** — Experimental build for Leica M9 and M-E CCD (Typ 220), not M-E Typ 240 or M Monochrom.
+
+          [Build source, checksum, technical notes and upstream credits](https://github.com/marvinsir/leica-m-darkroom/tree/main/m9/firmware) · [Build artifact](https://github.com/marvinsir/leica-m-darkroom/actions/runs/51992104989/artifacts/17928934119)
+
+          已沿用 LiJianle v1.4（step 141）打包工具，完成 F5.6 字體與部分中日語選單實作；UPD 完整性、CRC 和區段容量檢查通過。八款原創色彩 LUT 仍屬桌面研究，尚未移植至機內。未經實機驗證，且未通過完整模擬器套件，不保證正常刷入或回退。此版本僅供技術研究和硬件測試。若相機無法啟動，SD 卡正常更新途徑也可能失效。
+
+          This experimental build changes the GUI resources only relative to upstream. The camera imaging pipeline and sensor calibration data are preserved. No affiliation with Leica Camera AG. Thanks to [LiJianle and the upstream contributors](https://github.com/LiJianle/leica-m9) and Sora Sagano (F5.6).
+          DOC
+          printf '\n[Hardware-test candidate 0.1 · 實機測試 · 実機検証用候補](https://github.com/marvinsir/leica-m-darkroom/wiki/M9-Darkroom-Edition#hardware-test-candidate-01--實機測試固件--実機検証用候補) — M9 / M-E Typ 220, experimental, no physical validation.\n' >> Home.md
+          git add -- Home.md M9-Darkroom-Edition.md
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'Document M9 hardware candidate and thank upstream contributors'
+          git push origin HEAD
+          git fetch origin HEAD
+          git show FETCH_HEAD:M9-Darkroom-Edition.md | grep -F 'M9-3_001.UPD'

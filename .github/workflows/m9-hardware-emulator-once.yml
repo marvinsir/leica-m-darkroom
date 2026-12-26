@@ -8,7 +8,7 @@ permissions:
 jobs:
   simulator:
     runs-on: ubuntu-latest
-    timeout-minutes: 18
+    timeout-minutes: 35
     steps:
       - name: Build pinned upstream simulator
         shell: bash
@@ -25,7 +25,13 @@ jobs:
           (cd emu/build-sim && ../src/gdb-16.3/configure --target=bfin-elf --with-system-zlib --enable-sim-hardware --enable-sim-trace --disable-gdb --disable-gdbserver --disable-binutils --disable-ld --disable-gas --disable-gprof --disable-gold --disable-nls --disable-werror --enable-sim)
           sh emu/patch-sim.sh
           make -j"$(nproc)" -C emu/build-sim all-sim CFLAGS="-O3 -march=native"
-          objcopy --info | grep -i 'elf32-bfin'
+          # Host multiarch objcopy does not include Blackfin on Ubuntu.
+          curl -fsSL --retry 2 https://ftp.gnu.org/gnu/binutils/binutils-2.44.tar.xz -o emu/dl/binutils-2.44.tar.xz
+          tar -xJf emu/dl/binutils-2.44.tar.xz -C emu/src
+          mkdir emu/build-binutils
+          (cd emu/build-binutils && ../src/binutils-2.44/configure --target=bfin-elf --disable-nls --disable-werror --disable-gdb --disable-gas --disable-ld --disable-gprof --disable-gprofng --disable-gold --disable-sim)
+          make -j"$(nproc)" -C emu/build-binutils all-binutils
+          emu/build-binutils/binutils/objcopy --info | grep -i 'elf32-bfin' 
       - name: Rebuild exact candidate, verify boot/menu and SD updater
         shell: bash
         run: |
@@ -39,7 +45,7 @@ jobs:
           env/bin/pip install --quiet pillow fonttools numpy
           env/bin/python repo/m9/firmware/build_candidate.py --upstream upstream --base base.upd --stock upstream/firmware/stock/m9-1_216.upd --darkroom source.zip --out candidate
           echo 'fe88f57c8f6a2089579617d8fbb64dcd98a0d871aeb3735ba1eee4a724030fb7 candidate/M9-3_001.UPD' | sha256sum --check
-          export OBJCOPY="$(command -v objcopy)"
+          export OBJCOPY="$PWD/upstream/emu/build-binutils/binutils/objcopy"
           # Upstream's simulator mounts a sparse test FAT image using macOS utilities.
           # On Linux, mtools writes ONLY the named temporary image at its documented 4 MiB partition offset.
           cat > upstream/tools/update_linux.py <<'PY'
