@@ -1,0 +1,42 @@
+name: Build M9 hardware candidate
+on:
+  push:
+    branches: [main]
+    paths: ['m9/firmware/build_candidate.py', '.github/workflows/m9-hardware-candidate.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - name: Rebuild and verify candidate using pinned upstream
+        shell: bash
+        run: |
+          set -euo pipefail
+          git clone --depth 1 --filter=blob:none --sparse https://github.com/marvinsir/leica-m-darkroom.git repo
+          cd repo
+          git sparse-checkout set m9
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          git clone --filter=blob:none https://github.com/LiJianle/leica-m9.git upstream
+          git -C upstream checkout --detach 647619d617c79f3dab7c5895c4c6dabad3b47cac
+          curl --fail --location --retry 2 https://leica-camera.com/sites/default/files/m9-1_216.upd -o stock.upd
+          curl --fail --location --retry 2 https://github.com/LiJianle/leica-m9/releases/download/v1.4/M9-2_014.UPD -o base.upd
+          curl --fail --location --retry 2 https://github.com/marvinsir/leica-m-darkroom/releases/download/v1.6.0/M-Private-Darkroom-1.6.0-source.zip -o source.zip
+          python3 -m venv env
+          env/bin/pip install --quiet pillow fonttools
+          env/bin/python m9/firmware/build_candidate.py --upstream upstream --base base.upd --stock stock.upd --darkroom source.zip --out candidate
+          env/bin/python upstream/tools/m9fw.py verify candidate/M9-3_001.UPD
+          env/bin/python upstream/tools/m9fw.py diff base.upd candidate/M9-3_001.UPD
+          cp m9/firmware/README.md candidate/README.md
+          cp m9/Upstream-MIT.txt candidate/Upstream-MIT.txt
+          cd candidate
+          sha256sum -c SHA256SUMS.txt
+      - name: Archive hardware-test candidate (not a stable release)
+        uses: actions/upload-artifact@v4
+        with:
+          name: M9-Darkroom-hardware-test-0.1
+          path: repo/candidate/
+          retention-days: 7
+          if-no-files-found: error

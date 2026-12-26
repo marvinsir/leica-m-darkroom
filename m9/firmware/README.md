@@ -1,0 +1,19 @@
+# Hardware-test candidate 0.1
+**Experimental build for Leica M9 and M-E (Typ 220). No physical camera validation.**
+
+Based on LiJianle's 2026-12-27 v1.4 revision (step 141, commit [647619d](https://github.com/LiJianle/leica-m9/tree/647619d617c79f3dab7c5895c4c6dabad3b47cac)). Upstream reported successful use of earlier revisions on M9 and user reports on M-E; this does not establish that this candidate works on either body. New changes are limited to standard F5.6 Latin glyph rasters in the existing font rectangles and selected translations that fit the existing glyphs and width constraints. No changes to BF547, BF561, BODY, FPGA, RULES, CCD, LUTS or calibration tables compared to upstream. The specialized INFO / DELETE glyphs and all in-camera colour looks remain upstream. The eight original desktop LUTs require a separate camera colour calibration and are **not included**.
+
+Only for personal testing by owners of compatible cameras. Keep the [Leica stock 1.216](https://leica-camera.com/sites/default/files/m9-1_216.upd) and its [official update instructions](https://leica-camera.com/en-int/downloads) available. M-E here means the CCD **Typ 220** (not Typ 240). Do not install on a different model. The firmware is unofficial. If the camera stops booting, the normal SD update recovery may be unavailable. The upstream emulator suite and the hardware update/rollback have not been run for this candidate. A passing container, checksum, font and translation check does not prove flash safety.
+
+## Reproduce
+
+Use the exact upstream commit and release asset, stock Leica 1.216, and the M Private Darkroom 1.6.0 source archive. All three binary inputs are digest checked by the builder. The job archives the output and JSON check report without adding Leica's firmware binary to the git tree.
+
+```sh
+python -m pip install pillow fonttools
+python m9/firmware/build_candidate.py --upstream path/to/leica-m9 --base M9-2_014.UPD --stock m9-1_216.upd --darkroom M-Private-Darkroom-1.6.0-source.zip --out candidate
+```
+
+## Credits
+
+Thanks to [LiJianle and the Leica M9 Pro Max contributors](https://github.com/LiJianle/leica-m9) for the upstream firmware research, tools and documented validation. The upstream [MIT license](../Upstream-MIT.txt) remains included. Thanks to Sora Sagano for F5.6 (SIL OFL 1.1). Leica's original firmware and trademarks remain the property of their respective owners. Independent experimental work by Marvin, unaffiliated with Leica Camera AG or the upstream developers.
