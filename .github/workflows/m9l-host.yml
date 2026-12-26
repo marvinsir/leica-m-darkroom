@@ -1,0 +1,25 @@
+name: Verify research M9L colour files and host reader
+on:
+  push:
+    branches: [main]
+    paths: ['m9/firmware/sd/**', '.github/workflows/m9l-host.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  host:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Validate eight files and malformed inputs
+        shell: bash
+        run: |
+          set -euo pipefail
+          git clone --depth 1 --filter=blob:none --sparse https://github.com/marvinsir/leica-m-darkroom.git repo
+          cd repo
+          git sparse-checkout set m9
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          python3 m9/firmware/sd/test_m9l.py
+          python3 -m venv env
+          env/bin/pip install --quiet numpy scipy fonttools
+          OPENBLAS_NUM_THREADS=1 env/bin/python m9/firmware/sd/test_cube.py

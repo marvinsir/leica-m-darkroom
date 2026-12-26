@@ -72,5 +72,11 @@ Independent research, not affiliated with Leica Camera AG.
 (seven-day retention).
 CI rebuilt the GUI base and candidate, confirmed the SHA-256, stock protected
 data, L1 reference safety checks, PROCESS margin, and model arithmetic.
-[Actual Blackfin encoder and dual-output test run](https://github.com/marvinsir/leica-m-darkroom/actions/runs/51994401424)
-is separate. Hardware and full upgrade/rollback validation remain pending.
+[Actual Blackfin encoder and dual-output tests](https://github.com/marvinsir/leica-m-darkroom/actions/runs/51994803875)
+passed after correcting the Linux cross-objdump path. All 30 sensor-correction
+tables matched stock; Disabled and 800T JPEGs were byte-identical to 0.1;
+CCD JPEGs matched the model in both colour-space modes.
+[Targeted upgrade and rollback](https://github.com/marvinsir/leica-m-darkroom/actions/runs/51994747799)
+also passed, including 17 Chinese UI screenshots, 0.1→0.2→stock 1.216,
+all updated partitions matched, and MENU opened after each flash.
+The full upstream suite and physical camera tests remain pending.

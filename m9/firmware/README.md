@@ -47,3 +47,22 @@ installed candidate 0.1 over upstream v1.4 and reverted 0.1 to stock 1.216.
 Both runs reported all updated partitions match and started with MENU.
 This is a targeted simulator result, not the full upstream suite or a
 physical M9/M-E test. Candidate 0.2 requires its own tests.
+
+## Candidate 0.2 targeted simulator verification completed
+
+[Encoder and dual-output run](https://github.com/marvinsir/leica-m-darkroom/actions/runs/51994803875):
+30 stock sensor-correction tables matched (largest error 0); Disabled and 800T
+JPEGs were byte-identical to 0.1; CCD JPEGs in both tested colour-space modes
+were byte-identical to the numerical model. This confirms dispatch and packed
+table arithmetic, not physical colour accuracy.
+[Chinese UI, SD upgrade, and stock rollback](https://github.com/marvinsir/leica-m-darkroom/actions/runs/51994747799):
+17 UI screenshots, update 0.1→0.2 and 0.2→1.216; all updated partitions matched
+and MENU opened. Full upstream test suite and physical M9/M-E remain unverified.
+
+## External SD colour-file research
+
+[Stage 1 format and loader design](sd/README.md) — M9L1 is a bounded 6,152-byte
+file carrying a single fixed-neutral post-tone residual. Host converter, eight
+sample files, C validation and negative tests are implemented. No camera loader
+is shipped and no UPD has changed. Seven looks pass the synthetic fit gate;
+Silver Gelatin is research-only.

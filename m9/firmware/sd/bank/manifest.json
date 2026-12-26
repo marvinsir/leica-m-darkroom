@@ -1,0 +1,536 @@
+{
+  "format": "M9L1",
+  "status": "host research only; no released firmware loader",
+  "profile": "fixed neutral matrices and tones, as candidate 0.2 slot 5; sRGB LUT; AdobeRGB uncalibrated",
+  "source_sha256": "85a6bf1ad46f7ad3d5769a17da6fe8cda43bdde30fc5b2d2fb5bc91bf433381b",
+  "looks": [
+    {
+      "quality_gate": "PASS",
+      "name": "CCD Classic",
+      "file": "CCD.M9L",
+      "bytes": 6152,
+      "sha256": "cbb6be350fa82288b5c607307fb3da6f42a92b5b44469cf48740d41e66fade15",
+      "residual_sha256": "0e6e0d0c777227cb0d853cabd566804b40f8c236c56ef86d7711d389fbe13192",
+      "holdout": {
+        "uniform_RGB8": {
+          "uncorrected": {
+            "mean_channel": 8.2437,
+            "p95_channel": 19.0,
+            "max_channel": 33.0,
+            "rmse": 10.0713
+          },
+          "corrected": {
+            "mean_channel": 0.7916,
+            "p95_channel": 2.0,
+            "max_channel": 13.0,
+            "rmse": 1.2344
+          }
+        },
+        "shadows": {
+          "uncorrected": {
+            "mean_channel": 6.1498,
+            "p95_channel": 17.0,
+            "max_channel": 33.0,
+            "rmse": 8.303
+          },
+          "corrected": {
+            "mean_channel": 0.735,
+            "p95_channel": 2.0,
+            "max_channel": 10.0,
+            "rmse": 1.1737
+          }
+        },
+        "neutral_ramp": {
+          "uncorrected": {
+            "mean_channel": 7.3255,
+            "p95_channel": 13.0,
+            "max_channel": 15.0,
+            "rmse": 8.3587
+          },
+          "corrected": {
+            "mean_channel": 0.6823,
+            "p95_channel": 2.0,
+            "max_channel": 2.0,
+            "rmse": 0.9086
+          }
+        },
+        "saturated_grid": {
+          "uncorrected": {
+            "mean_channel": 8.0261,
+            "p95_channel": 19.0,
+            "max_channel": 33.0,
+            "rmse": 9.9775
+          },
+          "corrected": {
+            "mean_channel": 0.7874,
+            "p95_channel": 2.0,
+            "max_channel": 12.0,
+            "rmse": 1.2532
+          }
+        }
+      }
+    },
+    {
+      "quality_gate": "PASS",
+      "name": "Forest Chrome",
+      "file": "FOREST.M9L",
+      "bytes": 6152,
+      "sha256": "c028735ad4537df947d4fc4b876d69fde4a527adef83236d7a3331cf7d478295",
+      "residual_sha256": "4e58e0234ab242be4b1cca6b4c03e147dc97f0d6cab4bee9cf60f84c888ec173",
+      "holdout": {
+        "uniform_RGB8": {
+          "uncorrected": {
+            "mean_channel": 12.3892,
+            "p95_channel": 27.0,
+            "max_channel": 46.0,
+            "rmse": 14.9908
+          },
+          "corrected": {
+            "mean_channel": 0.8518,
+            "p95_channel": 3.0,
+            "max_channel": 10.0,
+            "rmse": 1.3139
+          }
+        },
+        "shadows": {
+          "uncorrected": {
+            "mean_channel": 9.9601,
+            "p95_channel": 27.0,
+            "max_channel": 45.0,
+            "rmse": 13.4172
+          },
+          "corrected": {
+            "mean_channel": 0.7607,
+            "p95_channel": 2.0,
+            "max_channel": 8.0,
+            "rmse": 1.2123
+          }
+        },
+        "neutral_ramp": {
+          "uncorrected": {
+            "mean_channel": 10.5013,
+            "p95_channel": 18.0,
+            "max_channel": 19.0,
+            "rmse": 11.7434
+          },
+          "corrected": {
+            "mean_channel": 0.7201,
+            "p95_channel": 2.0,
+            "max_channel": 3.0,
+            "rmse": 0.9889
+          }
+        },
+        "saturated_grid": {
+          "uncorrected": {
+            "mean_channel": 12.2465,
+            "p95_channel": 27.0,
+            "max_channel": 46.0,
+            "rmse": 15.0032
+          },
+          "corrected": {
+            "mean_channel": 0.8541,
+            "p95_channel": 3.0,
+            "max_channel": 10.0,
+            "rmse": 1.3312
+          }
+        }
+      }
+    },
+    {
+      "quality_gate": "PASS",
+      "name": "Amber Negative",
+      "file": "AMBER.M9L",
+      "bytes": 6152,
+      "sha256": "3297ad1e50b27de73f6d25d547815232e1451c908aa483b01ab7662df1902c6f",
+      "residual_sha256": "d3fc8e5c844332228a1f1d47c70bb45380ce2e51b53f44db0043ce4140dae066",
+      "holdout": {
+        "uniform_RGB8": {
+          "uncorrected": {
+            "mean_channel": 13.9906,
+            "p95_channel": 40.0,
+            "max_channel": 77.0,
+            "rmse": 18.2882
+          },
+          "corrected": {
+            "mean_channel": 0.6485,
+            "p95_channel": 2.0,
+            "max_channel": 11.0,
+            "rmse": 0.9702
+          }
+        },
+        "shadows": {
+          "uncorrected": {
+            "mean_channel": 12.1419,
+            "p95_channel": 42.0,
+            "max_channel": 79.0,
+            "rmse": 17.7553
+          },
+          "corrected": {
+            "mean_channel": 0.7731,
+            "p95_channel": 2.0,
+            "max_channel": 10.0,
+            "rmse": 1.1719
+          }
+        },
+        "neutral_ramp": {
+          "uncorrected": {
+            "mean_channel": 8.1315,
+            "p95_channel": 17.0,
+            "max_channel": 18.0,
+            "rmse": 9.5125
+          },
+          "corrected": {
+            "mean_channel": 0.5951,
+            "p95_channel": 2.0,
+            "max_channel": 4.0,
+            "rmse": 0.8963
+          }
+        },
+        "saturated_grid": {
+          "uncorrected": {
+            "mean_channel": 14.0996,
+            "p95_channel": 41.0,
+            "max_channel": 80.0,
+            "rmse": 18.4885
+          },
+          "corrected": {
+            "mean_channel": 0.67,
+            "p95_channel": 2.0,
+            "max_channel": 11.0,
+            "rmse": 1.013
+          }
+        }
+      }
+    },
+    {
+      "quality_gate": "PASS",
+      "name": "Tokyo Night",
+      "file": "TOKYO.M9L",
+      "bytes": 6152,
+      "sha256": "446df3fdc8899b51ee9cbe8a9959f3c91035f835e8198869e5b06e1f83ac4041",
+      "residual_sha256": "4468a64e76ec03ded9a652246d496907670fafa4cf7e9994d327cf77e6ea2fa1",
+      "holdout": {
+        "uniform_RGB8": {
+          "uncorrected": {
+            "mean_channel": 10.6439,
+            "p95_channel": 30.0,
+            "max_channel": 59.0,
+            "rmse": 14.3413
+          },
+          "corrected": {
+            "mean_channel": 0.7985,
+            "p95_channel": 2.0,
+            "max_channel": 14.0,
+            "rmse": 1.2276
+          }
+        },
+        "shadows": {
+          "uncorrected": {
+            "mean_channel": 9.6891,
+            "p95_channel": 26.0,
+            "max_channel": 63.0,
+            "rmse": 13.6053
+          },
+          "corrected": {
+            "mean_channel": 0.8421,
+            "p95_channel": 3.0,
+            "max_channel": 10.0,
+            "rmse": 1.2877
+          }
+        },
+        "neutral_ramp": {
+          "uncorrected": {
+            "mean_channel": 7.2331,
+            "p95_channel": 23.0,
+            "max_channel": 25.0,
+            "rmse": 9.6942
+          },
+          "corrected": {
+            "mean_channel": 0.6654,
+            "p95_channel": 2.0,
+            "max_channel": 3.0,
+            "rmse": 0.9485
+          }
+        },
+        "saturated_grid": {
+          "uncorrected": {
+            "mean_channel": 10.6051,
+            "p95_channel": 31.0,
+            "max_channel": 64.0,
+            "rmse": 14.4292
+          },
+          "corrected": {
+            "mean_channel": 0.803,
+            "p95_channel": 2.0,
+            "max_channel": 16.0,
+            "rmse": 1.2506
+          }
+        }
+      }
+    },
+    {
+      "quality_gate": "RESEARCH_ONLY",
+      "name": "Silver Gelatin",
+      "file": "SILVER.M9L",
+      "bytes": 6152,
+      "sha256": "4986ba69ef534f18c80140edad11d627da82336ad85e6d90319c4c56fac2dd7c",
+      "residual_sha256": "f6dbe92ffbd42ff642163ec1cf8c8ba63ddeccf2acde492508a19ad60839fda7",
+      "holdout": {
+        "uniform_RGB8": {
+          "uncorrected": {
+            "mean_channel": 51.388,
+            "p95_channel": 132.0,
+            "max_channel": 220.0,
+            "rmse": 65.1901
+          },
+          "corrected": {
+            "mean_channel": 5.5114,
+            "p95_channel": 33.0,
+            "max_channel": 107.0,
+            "rmse": 13.4765
+          }
+        },
+        "shadows": {
+          "uncorrected": {
+            "mean_channel": 46.5682,
+            "p95_channel": 136.0,
+            "max_channel": 224.0,
+            "rmse": 63.2008
+          },
+          "corrected": {
+            "mean_channel": 6.2543,
+            "p95_channel": 38.0,
+            "max_channel": 111.0,
+            "rmse": 15.6092
+          }
+        },
+        "neutral_ramp": {
+          "uncorrected": {
+            "mean_channel": 5.5469,
+            "p95_channel": 9.0,
+            "max_channel": 9.0,
+            "rmse": 6.1536
+          },
+          "corrected": {
+            "mean_channel": 0.2969,
+            "p95_channel": 1.0,
+            "max_channel": 1.0,
+            "rmse": 0.5449
+          }
+        },
+        "saturated_grid": {
+          "uncorrected": {
+            "mean_channel": 52.8185,
+            "p95_channel": 136.0,
+            "max_channel": 225.0,
+            "rmse": 66.9728
+          },
+          "corrected": {
+            "mean_channel": 6.1278,
+            "p95_channel": 36.0,
+            "max_channel": 113.0,
+            "rmse": 14.6594
+          }
+        }
+      }
+    },
+    {
+      "quality_gate": "PASS",
+      "name": "Portrait 160",
+      "file": "PORTRAIT.M9L",
+      "bytes": 6152,
+      "sha256": "a289ff2937d67f6d5256b65aafe2bf8244992de9ddfd1bcf6fadc00a88a9fd40",
+      "residual_sha256": "c276f3255ba1d5a27464514771a61a78e25fa96a3788645e6632814437f07f8f",
+      "holdout": {
+        "uniform_RGB8": {
+          "uncorrected": {
+            "mean_channel": 17.4184,
+            "p95_channel": 47.0,
+            "max_channel": 76.0,
+            "rmse": 22.3633
+          },
+          "corrected": {
+            "mean_channel": 0.5883,
+            "p95_channel": 2.0,
+            "max_channel": 9.0,
+            "rmse": 0.8804
+          }
+        },
+        "shadows": {
+          "uncorrected": {
+            "mean_channel": 14.8986,
+            "p95_channel": 46.0,
+            "max_channel": 77.0,
+            "rmse": 20.3263
+          },
+          "corrected": {
+            "mean_channel": 0.6821,
+            "p95_channel": 2.0,
+            "max_channel": 10.0,
+            "rmse": 1.0327
+          }
+        },
+        "neutral_ramp": {
+          "uncorrected": {
+            "mean_channel": 10.2253,
+            "p95_channel": 18.0,
+            "max_channel": 19.0,
+            "rmse": 11.4064
+          },
+          "corrected": {
+            "mean_channel": 0.4883,
+            "p95_channel": 1.0,
+            "max_channel": 2.0,
+            "rmse": 0.7135
+          }
+        },
+        "saturated_grid": {
+          "uncorrected": {
+            "mean_channel": 17.529,
+            "p95_channel": 48.0,
+            "max_channel": 78.0,
+            "rmse": 22.5248
+          },
+          "corrected": {
+            "mean_channel": 0.5993,
+            "p95_channel": 2.0,
+            "max_channel": 10.0,
+            "rmse": 0.9036
+          }
+        }
+      }
+    },
+    {
+      "quality_gate": "PASS",
+      "name": "Cinema 250",
+      "file": "CINEMA.M9L",
+      "bytes": 6152,
+      "sha256": "dd17b2d1ea5c661a24bac17ae491a0b66bfe1e4103034130da4d1079c5b87e93",
+      "residual_sha256": "a925dfa9e635f290e0d93730bf8e04c3c35c3b15f3728929f4a807a7b967222e",
+      "holdout": {
+        "uniform_RGB8": {
+          "uncorrected": {
+            "mean_channel": 12.0168,
+            "p95_channel": 30.0,
+            "max_channel": 65.0,
+            "rmse": 15.3718
+          },
+          "corrected": {
+            "mean_channel": 0.6686,
+            "p95_channel": 2.0,
+            "max_channel": 10.0,
+            "rmse": 1.0036
+          }
+        },
+        "shadows": {
+          "uncorrected": {
+            "mean_channel": 10.3216,
+            "p95_channel": 31.0,
+            "max_channel": 65.0,
+            "rmse": 14.5434
+          },
+          "corrected": {
+            "mean_channel": 0.7753,
+            "p95_channel": 2.0,
+            "max_channel": 9.0,
+            "rmse": 1.1665
+          }
+        },
+        "neutral_ramp": {
+          "uncorrected": {
+            "mean_channel": 4.9023,
+            "p95_channel": 10.0,
+            "max_channel": 11.0,
+            "rmse": 5.5252
+          },
+          "corrected": {
+            "mean_channel": 0.6341,
+            "p95_channel": 2.0,
+            "max_channel": 4.0,
+            "rmse": 0.9079
+          }
+        },
+        "saturated_grid": {
+          "uncorrected": {
+            "mean_channel": 12.1659,
+            "p95_channel": 31.0,
+            "max_channel": 66.0,
+            "rmse": 15.591
+          },
+          "corrected": {
+            "mean_channel": 0.6886,
+            "p95_channel": 2.0,
+            "max_channel": 11.0,
+            "rmse": 1.0422
+          }
+        }
+      }
+    },
+    {
+      "quality_gate": "PASS",
+      "name": "Tungsten 500",
+      "file": "TUNGSTEN.M9L",
+      "bytes": 6152,
+      "sha256": "728db5dc902f06e6aa97534ffa855bbced3042362a6c1004c5ac10fe53478b99",
+      "residual_sha256": "0525f6c3e6d8178248b773615ce144982e4937369ad4ecf59bf8cef0537dfd76",
+      "holdout": {
+        "uniform_RGB8": {
+          "uncorrected": {
+            "mean_channel": 8.3987,
+            "p95_channel": 27.0,
+            "max_channel": 54.0,
+            "rmse": 11.7564
+          },
+          "corrected": {
+            "mean_channel": 0.7422,
+            "p95_channel": 2.0,
+            "max_channel": 13.0,
+            "rmse": 1.1491
+          }
+        },
+        "shadows": {
+          "uncorrected": {
+            "mean_channel": 7.4581,
+            "p95_channel": 26.0,
+            "max_channel": 56.0,
+            "rmse": 11.285
+          },
+          "corrected": {
+            "mean_channel": 0.849,
+            "p95_channel": 3.0,
+            "max_channel": 10.0,
+            "rmse": 1.277
+          }
+        },
+        "neutral_ramp": {
+          "uncorrected": {
+            "mean_channel": 6.0013,
+            "p95_channel": 18.0,
+            "max_channel": 20.0,
+            "rmse": 7.6462
+          },
+          "corrected": {
+            "mean_channel": 0.6445,
+            "p95_channel": 2.0,
+            "max_channel": 4.0,
+            "rmse": 0.9472
+          }
+        },
+        "saturated_grid": {
+          "uncorrected": {
+            "mean_channel": 8.3747,
+            "p95_channel": 27.0,
+            "max_channel": 57.0,
+            "rmse": 11.8274
+          },
+          "corrected": {
+            "mean_channel": 0.7531,
+            "p95_channel": 2.0,
+            "max_channel": 15.0,
+            "rmse": 1.178
+          }
+        }
+      }
+    }
+  ]
+}
