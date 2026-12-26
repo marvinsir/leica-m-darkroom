@@ -1,0 +1,34 @@
+name: Publish M9 preview guide once
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/publish-m9-preview-once.yml']
+permissions:
+  contents: write
+jobs:
+  publish:
+    if: github.repository == 'marvinsir/leica-m-darkroom' && github.event.before == '9e92475edb5dea84f5ccbbbb1ace89334985bd7d'
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: Add the verified M9 guide and a home link, then verify both
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          gh api -H 'Accept: application/vnd.github.raw+json' 'repos/marvinsir/leica-m-darkroom/contents/m9/Guide.md?ref=9e92475edb5dea84f5ccbbbb1ace89334985bd7d' > guide.md
+          test "$(git hash-object guide.md)" = 159cdf91e7a8f43f10732655f19b128525c0bab4
+          gh auth setup-git --hostname github.com
+          git clone --depth 1 https://github.com/marvinsir/leica-m-darkroom.wiki.git wiki
+          cd wiki
+          test -f Home.md
+          test ! -e M9-Darkroom-Edition.md
+          cp ../guide.md M9-Darkroom-Edition.md
+          printf '\n\n## M9 · Private Darkroom Edition\n\n[Desktop preview 0.1 · 離線桌面預覽 · PC用プレビュー](https://github.com/marvinsir/leica-m-darkroom/wiki/M9-Darkroom-Edition) · Eight original LUTs, four languages. 感謝 [LiJianle 與上游貢獻者](https://github.com/LiJianle/leica-m9) 分享 M9 研究。\n' >> Home.md
+          git add -- Home.md M9-Darkroom-Edition.md
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'Publish M9 desktop preview guide and acknowledge LiJianle and contributors'
+          git push origin HEAD
+          git fetch origin HEAD
+          test "$(git rev-parse FETCH_HEAD:M9-Darkroom-Edition.md)" = 159cdf91e7a8f43f10732655f19b128525c0bab4
+          git show FETCH_HEAD:Home.md | grep -F 'wiki/M9-Darkroom-Edition'
