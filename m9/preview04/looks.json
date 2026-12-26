@@ -1,0 +1,37 @@
+{
+  "CCD Classic": {
+    "code": "CCD",
+    "digest": "cbb6be350fa82288b5c607307fb3da6f42a92b5b44469cf48740d41e66fade15",
+    "file": "CCD.M9L"
+  },
+  "Forest Chrome": {
+    "code": "FRST",
+    "digest": "c028735ad4537df947d4fc4b876d69fde4a527adef83236d7a3331cf7d478295",
+    "file": "FOREST.M9L"
+  },
+  "Amber Negative": {
+    "code": "AMBR",
+    "digest": "3297ad1e50b27de73f6d25d547815232e1451c908aa483b01ab7662df1902c6f",
+    "file": "AMBER.M9L"
+  },
+  "Tokyo Night": {
+    "code": "TYO",
+    "digest": "446df3fdc8899b51ee9cbe8a9959f3c91035f835e8198869e5b06e1f83ac4041",
+    "file": "TOKYO.M9L"
+  },
+  "Portrait 160": {
+    "code": "P160",
+    "digest": "a289ff2937d67f6d5256b65aafe2bf8244992de9ddfd1bcf6fadc00a88a9fd40",
+    "file": "PORTRAIT.M9L"
+  },
+  "Cinema 250": {
+    "code": "C250",
+    "digest": "dd17b2d1ea5c661a24bac17ae491a0b66bfe1e4103034130da4d1079c5b87e93",
+    "file": "CINEMA.M9L"
+  },
+  "Tungsten 500": {
+    "code": "T500",
+    "digest": "728db5dc902f06e6aa97534ffa855bbced3042362a6c1004c5ac10fe53478b99",
+    "file": "TUNGSTEN.M9L"
+  }
+}
