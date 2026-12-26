@@ -20,6 +20,10 @@ jobs:
           git sparse-checkout set m9
           test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
           python3 m9/firmware/sd/test_m9l.py
+          python3 m9/firmware/sd/test_loader.py
+          git clone --filter=blob:none --no-checkout https://github.com/ZexinLiu725/leica-m9-film.git ref
+          git -C ref checkout 2cc72de6cffc03d4439bed6b68ca38f4c7d09220 -- FILM
+          python3 m9/firmware/sd/audit_m9f.py ref/FILM --verify
           python3 -m venv env
           env/bin/pip install --quiet numpy scipy fonttools
           OPENBLAS_NUM_THREADS=1 env/bin/python m9/firmware/sd/test_cube.py

@@ -1,0 +1,87 @@
+{
+  "reference": "2cc72de6cffc03d4439bed6b68ca38f4c7d09220",
+  "profiles": {
+    "01GR3NEG.M9F": {
+      "name": "GR3 Neg",
+      "mode": 2,
+      "bytes": 59345,
+      "sha256": "f0d5c576a6c8bb2c992bf460f683092270fbbcc1c34816b98f02967635e49bd3",
+      "check_words": "pass",
+      "nonzero_tail": [],
+      "public_decoder": "pass"
+    },
+    "02K5207.M9F": {
+      "name": "Kodak 5207",
+      "mode": 2,
+      "bytes": 59345,
+      "sha256": "96af3a0d5933f72333739c9a24c3a5d638eed3c70662940ad8b99c3ac3d3ddb6",
+      "check_words": "pass",
+      "nonzero_tail": [],
+      "public_decoder": "pass"
+    },
+    "03GRP050.M9F": {
+      "name": "GR2 Pos 50",
+      "mode": 2,
+      "bytes": 59345,
+      "sha256": "aca6cdb8f9b0a02c02e75e0d93e1656747c39d58b4b06fe32f2bda14ec9f8e0d",
+      "check_words": "pass",
+      "nonzero_tail": [],
+      "public_decoder": "pass"
+    },
+    "04GR2BWH.M9F": {
+      "name": "GR2 BW HC",
+      "mode": 2,
+      "bytes": 59345,
+      "sha256": "f30a673c2dceaae32f401996393f5289be257462e6aedbcde8b020e97e53f4f4",
+      "check_words": "pass",
+      "nonzero_tail": [],
+      "public_decoder": "pass"
+    },
+    "05K5219C.M9F": {
+      "name": "5219 Classic",
+      "mode": 2,
+      "bytes": 59345,
+      "sha256": "3a803c0ad9b08f2a93bad09a2713ab071e4bd1cd50242340d85aa13e3478646a",
+      "check_words": "pass",
+      "nonzero_tail": [
+        [
+          0,
+          1
+        ]
+      ],
+      "public_decoder": "unsupported profile"
+    },
+    "06K5219N.M9F": {
+      "name": "5219 Natural",
+      "mode": 2,
+      "bytes": 59345,
+      "sha256": "5acae8ef3196e65d7873d69bda2fb81818b35ef92999ef582f377068b901151c",
+      "check_words": "pass",
+      "nonzero_tail": [
+        [
+          0,
+          1
+        ]
+      ],
+      "public_decoder": "unsupported profile"
+    },
+    "07KTX400.M9F": {
+      "name": "Kodak TX400",
+      "mode": 2,
+      "bytes": 59345,
+      "sha256": "d99e1ec76247aaedb2337d8defb4cba1a79887b1365dd2130552397d44170d97",
+      "check_words": "pass",
+      "nonzero_tail": [],
+      "public_decoder": "pass"
+    },
+    "08KUM400.M9F": {
+      "name": "Kodak UM400",
+      "mode": 2,
+      "bytes": 59345,
+      "sha256": "cf43118cdd6db78e4ba1619715655863d036ba231a633c2bc9388d8a412a4b67",
+      "check_words": "pass",
+      "nonzero_tail": [],
+      "public_decoder": "pass"
+    }
+  }
+}
