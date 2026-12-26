@@ -42,7 +42,7 @@ if __name__=='__main__':
             diff=np.abs(measured[0]-measured[1])
             print(name, 'mean / max channel delta', round(diff.mean(),3),diff.max())
         page.set_input_files('#file',{'name':'test.png','mimeType':'image/png','buffer':z.read('test/texture/Synthetic_Input.png')})
-        page.wait_for_function('own===true')
+        page.get_by_text('本機照片',exact=True).wait_for(timeout=8000)
         page.click('#compare')
         assert page.evaluate('original && ctx.getImageData(0,0,view.width,view.height).data.every((v,i)=>v===photo.data[i])')
         page.click('#demo')

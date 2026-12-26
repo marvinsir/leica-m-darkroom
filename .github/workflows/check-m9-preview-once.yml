@@ -7,7 +7,7 @@ permissions:
   contents: read
 jobs:
   test:
-    if: github.repository == 'marvinsir/leica-m-darkroom' && github.event.before == '32b7cb063994afd70ad09d60a918fbdfb7de9561'
+    if: github.repository == 'marvinsir/leica-m-darkroom' && github.event.before == '628ed0043ca689c144d8681e3a7655f95c90dcff'
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
@@ -24,4 +24,8 @@ jobs:
           echo '5e2e5f21b3d3a2942cae5b56b8a29184e56bff746434cfcd88d42650c6e779fd  m9/M9-Darkroom.html' | sha256sum --check
           python3 -m venv env
           env/bin/pip install --quiet numpy fonttools playwright
+          curl -fsSL --retry 2 https://raw.githubusercontent.com/marvinsir/leica-m-darkroom/main/m9/menu.png -o menu-public.png
+          cmp menu-public.png m9/menu.png
+          curl -fsSL --retry 2 https://github.com/marvinsir/leica-m-darkroom/raw/refs/heads/main/m9/M9-Darkroom.html -o public.html
+          cmp public.html m9/M9-Darkroom.html
           env/bin/python m9/check.py source.zip "$(which google-chrome)"
