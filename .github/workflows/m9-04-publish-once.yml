@@ -1,0 +1,52 @@
+name: Publish M9 0.4 Preview 1 and localized Wiki
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/m9-04-publish-once.yml']
+permissions:
+  contents: write
+jobs:
+  publish:
+    if: github.repository == 'marvinsir/leica-m-darkroom' && github.event.before == '6cd2f138ebc568cab46959f6b2ca0f960602603d'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Assemble original profiles and check offline Chrome
+        shell: bash
+        run: |
+          set -euo pipefail
+          git clone --depth 1 --filter=blob:none --sparse https://github.com/marvinsir/leica-m-darkroom.git repo
+          cd repo
+          git sparse-checkout set m9
+          git fetch --depth 1 origin "$GITHUB_SHA"
+          git checkout --detach "$GITHUB_SHA"
+          curl -fsSL --retry 2 https://github.com/marvinsir/leica-m-darkroom/releases/download/v1.6.0/M-Private-Darkroom-1.6.0-source.zip -o source.zip
+          mkdir upstream
+          for file in m9fw deadcode; do
+            curl -fsSL --retry 2 https://raw.githubusercontent.com/LiJianle/leica-m9/647619d617c79f3dab7c5895c4c6dabad3b47cac/tools/$file.py -o upstream/$file.py
+          done
+          python3 m9/preview04/package.py source.zip upstream dist
+          python3 -m venv env
+          env/bin/pip install -q numpy scipy fonttools playwright
+          env/bin/python m9/preview04/verify.py dist/M9-Preview-0.4-p1.html "$(which google-chrome)"
+          (cd dist && sha256sum * > SHA256SUMS.txt)
+      - name: Publish verified preview and check Wiki pages
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          cd repo
+          gh auth setup-git --hostname github.com
+          git clone --depth 1 https://github.com/marvinsir/leica-m-darkroom.wiki.git wiki
+          python3 m9/preview04/wiki.py wiki
+          tag=m9-v0.4-preview.1
+          gh release create "$tag" dist/* --target "$GITHUB_SHA" --prerelease --title 'M Private Darkroom · M9 0.4 Preview 1' --notes-file m9/preview04/Release.md
+          gh release view "$tag" --json tagName,isPrerelease,isDraft,assets --jq '[.tagName,.isPrerelease,.isDraft,(.assets|length)]'
+          cd wiki
+          git add M9-04-*.md M9-Darkroom-Edition.md Home.md
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'Add trilingual M9 0.4 field guides, Android look directory and credits'
+          git push origin HEAD
+          git fetch origin HEAD
+          for file in M9-04-*.md M9-Darkroom-Edition.md Home.md; do git show "FETCH_HEAD:$file" | cmp - "$file"; done
+          echo 'Verified remote Wiki pages'

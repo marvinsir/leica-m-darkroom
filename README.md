@@ -24,6 +24,16 @@ Independent project by Marvin. No affiliation with Leica Camera AG. Poster scene
 
 ### [M9 · Private Darkroom Edition](m9/README.md)
 
+**[M9 0.4 Preview 1](https://github.com/marvinsir/leica-m-darkroom/releases/tag/m9-v0.4-preview.1)** · [使用指南](m9/preview04/Guide-zh-Hant.md) · [Get started](m9/preview04/Guide-en.md) · [使い方](m9/preview04/Guide-ja.md) · [Wiki](https://github.com/marvinsir/leica-m-darkroom/wiki/M9-Darkroom-Edition)
+
+| 繁體中文 | English | 日本語 |
+|---|---|---|
+| [<img width="255" src="m9/preview04/Poster-zh-Hant.jpg" alt="七種色彩">](m9/preview04/Color-zh-Hant.md) | [<img width="255" src="m9/preview04/Poster-en.jpg" alt="Seven looks">](m9/preview04/Color-en.md) | [<img width="255" src="m9/preview04/Poster-ja.jpg" alt="七つの色">](m9/preview04/Color-ja.md) |
+
+電腦從 SD 卡選色，建置時固定一款。尚無機內換色或實機驗證。 · Desktop and build-time selection only. Hardware untested. · PCで選択し、ビルド時に1種類を指定。実機未検証。
+
+
+
 [Offline desktop preview 0.1 · 離線桌面預覽 · PC用プレビュー](https://github.com/marvinsir/leica-m-darkroom/raw/refs/heads/main/m9/M9-Darkroom.html) · [Guide · 使用指南 · 使い方](m9/Guide.md)
 
 [Firmware 0.3 · Marvin 版權頁及 SD 卡研究](m9/firmware/ABOUT-SD.md) · [Build history](m9/firmware/README.md)

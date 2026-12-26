@@ -1,0 +1,89 @@
+<!doctype html><html lang="zh-Hant"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src blob: data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<title>M Private Darkroom — 0.4 Preview 1</title>
+<style>
+*{box-sizing:border-box}body{font:16px/1.5 Arial,sans-serif;background:#141416;color:#f4f0e7;max-width:1080px;padding:3vw;margin:auto}header,nav,footer,.row{display:flex;gap:12px;align-items:center;flex-wrap:wrap}header{padding:15px 0;border-bottom:1px solid #47474b}strong{letter-spacing:.04em}small,footer{color:#bab7b3}select,button,input{font:inherit;color:inherit;background:#303033;border:1px solid #56565b;border-radius:5px;padding:9px;max-width:100%}button,select,input[type=range]{cursor:pointer}header select{margin-left:auto}button:hover,button:focus-visible{border-color:white}button.on,#open{background:#a71c30;border-color:#cd3948}canvas{display:block;max-width:100%;max-height:55vh;margin:auto;object-fit:contain}.mat{background:#080809;padding:12px;margin:15px 0}.row input{accent-color:#e23d51;flex:1;min-width:96px}h2{margin:16px 0 3px}nav{gap:7px}nav button{font-size:14px}p{margin:8px 0 15px}footer{margin-top:23px;border-top:1px solid #434347;padding-top:12px;font-size:14px}#msg{color:#ffac9a}#code{font:15px monospace}#hint{color:#c7c4bd}input[hidden]{display:none}a{color:#fff}
+</style>
+<header><svg width="39" height="39" viewBox="22 22 64 64" fill="#f4f0e7"><path d="M22 22H44V25.5H25.5V44H22ZM39 34H45.5L54 49L62.5 34H69V68H62.5V46.5L54 63L45.5 46.5V68H39ZM82.5 56H86V78H64V74.5H82.5Z"/><path fill="#db3845" d="M64 82H86V86H64Z"/></svg><strong>M Private Darkroom</strong><small>0.4 · Preview 1</small><select aria-label="Language" id="lang"><option>繁體中文</option><option>English</option><option>日本語</option></select></header>
+<h2 id="title"></h2><p id="hint"></p><div class="row"><button id="open"></button><button id="load"></button><button id="sample"></button><small id="code"></small></div>
+<input hidden type="file" id="pic" accept="image/jpeg,image/png,image/webp"><input hidden type="file" id="card" accept=".M9L">
+<div id="msg" role="status"></div>
+<div class="mat"><canvas id="canvas" width="1000" height="480"></canvas></div>
+<div class="row"><label id="left" for="split"></label><input id="split" type="range" value="32" min="0" max="100"><b id="right"></b></div>
+<p id="note"></p><nav></nav><footer id="foot"></footer>
+<script>
+'use strict';
+const $=id=>document.getElementById(id), bank=__BANK__, names=Object.keys(bank);
+const copy=[
+['從 SD 卡試色','用 sRGB 照片比較左右兩側。滑動分界線，或從卡上的 LOOKS 資料夾選一個 .M9L。','開啟照片','讀取 .M9L','色卡','原圖','只能使用本包的七款色表或 JPEG、PNG、WebP 照片。','本機預覽，長邊最多 1600 px。照片不會上傳。機身不會自動載入卡上的色表。'],
+['Try a look from your SD card','Open an sRGB photo and drag the divider. Choose a preset below or read a .M9L from LOOKS on your card.','Open photo','Load .M9L','Color chart','Original','Choose one of the seven supplied profiles or a JPEG, PNG or WebP photo.','Local preview up to 1600 px. Photos stay on this device. The camera cannot load these files directly.'],
+['SDカードから色を試す','sRGB写真を開き、境界線を動かして比較できます。下のプリセット、またはカードのLOOKSにある.M9Lを選んでください。','写真を開く','.M9Lを読み込む','色見本','元の写真','同梱の7種類の色設定か、JPEG・PNG・WebPの写真を選んでください。','プレビューは長辺1600pxまで。写真は端末内で処理します。カメラ本体にカードから直接読み込む機能はありません。']];
+const canvas=$('canvas'),ctx=canvas.getContext('2d',{willReadFrequently:true}), nav=document.querySelector('nav');
+let active=names[0],source,processed,serial=0;
+function display(){
+ const lang=$('lang').selectedIndex;
+ document.documentElement.lang=['zh-Hant','en','ja'][lang];
+ ['title','hint','open','load','sample','left','','foot'].forEach((k,i)=>{if(k)$(k).textContent=copy[lang][i]});
+ $('right').textContent=active;$('code').textContent=bank[active].file+' · '+bank[active].code;
+ $('note').textContent=bank[active].note[lang];
+ [...nav.children].forEach(b=>{b.className=b.textContent===active?'on':'';b.setAttribute('aria-pressed',b.className==='on')});
+}
+function decode(n){return Uint8Array.from(atob(bank[n].data),x=>x.charCodeAt(0))}
+function apply(p,t){
+ const out=new Uint8ClampedArray(p),u=new DataView(t.buffer,t.byteOffset+64,6084);
+ let f=[0,0,0],s=[169,13,1];
+ for(let i=0;i<p.length;i+=4){
+  const r=p[i],g=p[i+1],b=p[i+2],y=Math.min(2047,(4899*r+9617*g+1868*b+1024)>>11),
+  cb=Math.max(0,Math.min(767,((-2765*r-5427*g+8192*b+2048)>>12)+384)),
+  cr=Math.max(0,Math.min(767,((8192*r-6860*g-1332*b+2048)>>12)+384));
+  f[0]=(y>>4)&15;f[1]=(cb>>2)&15;f[2]=(cr>>2)&15;
+  let a=0,h=1,j=2;
+  if(f[h]>f[a]){a=1;h=0}if(f[j]>f[h]){let k=j;j=h;h=k}if(f[h]>f[a]){let k=h;h=a;a=k}
+  let idx=(y>>8)*169+(cb>>6)*13+(cr>>6),dy=8,du=8,dv=8;
+  for(let q=0;q<4;q++){
+   let w=q===0?16-f[a]:q===1?f[a]-f[h]:q===2?f[h]-f[j]:f[j],v=u.getUint32(idx*4,true);
+   dy+=w*((v>>>22)-32);du+=w*(((v>>>11)&127)-64);dv+=w*((v&127)-64);
+   idx+=s[q===0?a:q===1?h:j];
+  }
+  dy>>=4;du>>=4;dv>>=4;
+  out[i]=r+dy+((22970*dv+8192)>>14);out[i+1]=g+dy+((-5638*du-11700*dv+8192)>>14);out[i+2]=b+dy+((29032*du+8192)>>14);
+ }
+ return out
+}
+function draw(){
+ const w=canvas.width,h=canvas.height,edge=Math.round(w*Number($('split').value)/100);
+ ctx.putImageData(processed,0,0);
+ if(edge)ctx.putImageData(source,0,0,0,0,edge,h);
+ if(edge>0&&edge<w){ctx.fillStyle='#fff';ctx.fillRect(edge,0,2,h)}
+}
+function render(){processed=new ImageData(apply(source.data,decode(active)),canvas.width,canvas.height);display();draw()}
+function chart(){
+ serial++;$('msg').textContent='';canvas.width=1000;canvas.height=480;
+ const colors=['#683e36','#c29682','#edc59c','#ece3c9','#ae2d30','#bb5c31','#cd8722','#f6c741','#3a734d','#163a35','#10203b','#446394','#68adc8','#e68d99','#994d73','#693489','#295999','#00a1a0','#94c066','#b19b56'];
+ colors.forEach((c,i)=>{ctx.fillStyle=c;ctx.fillRect((i%10)*100,Math.floor(i/10)*166,100,166)});
+ for(let i=0;i<1000;i++){let v=Math.round(i*255/999);ctx.fillStyle='rgb('+v+','+v+','+v+')';ctx.fillRect(i,332,1,148)}
+ source=ctx.getImageData(0,0,1000,480);render()
+}
+names.forEach(n=>{let b=document.createElement('button');b.textContent=n;b.onclick=()=>{serial++;active=n;$('msg').textContent='';render()};nav.append(b)});
+$('lang').onchange=()=>{$('msg').textContent='';display()};$('split').oninput=draw;$('sample').onclick=chart;
+for(const [button,file] of [['open','pic'],['load','card']]){
+ $(button).onclick=()=>$(file).click();
+ $(file).onchange=async e=>{
+  const blob=e.target.files[0];e.target.value='';if(!blob)return;let token=++serial;$('msg').textContent='';
+  try{
+   if(file==='card'){
+    if(blob.size!==6152)throw Error();
+    const buf=new Uint8Array(await blob.arrayBuffer());if(token!==serial)return;
+    const n=names.find(k=>decode(k).every((v,i)=>v===buf[i]));if(!n)throw Error();active=n;
+   }else{
+    if(!['image/jpeg','image/png','image/webp'].includes(blob.type)||blob.size>40*1024*1024)throw Error();
+    let im=await createImageBitmap(blob);if(token!==serial){im.close();return}
+    let z=Math.min(1,1600/Math.max(im.width,im.height));canvas.width=Math.max(1,Math.round(im.width*z));canvas.height=Math.max(1,Math.round(im.height*z));
+    ctx.drawImage(im,0,0,canvas.width,canvas.height);im.close();source=ctx.getImageData(0,0,canvas.width,canvas.height);
+   }
+   render()
+  }catch{$('msg').textContent=copy[$('lang').selectedIndex][6]}
+ }
+}
+$('lang').selectedIndex=navigator.language.startsWith('ja')?2:navigator.language.startsWith('zh')?0:1;chart();
+</script></html>

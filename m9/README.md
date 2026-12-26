@@ -1,5 +1,7 @@
 # M9 · Private Darkroom Edition
 
+**[0.4 Preview 1 · 7 款色表、三語指南與 Android 版介紹 · Desktop SD viewer and local builder · 使い方と全40種類の色](preview04/README.md)**
+
 [Experimental firmware 0.3 · 版權頁、SD 卡模擬與公開致謝](firmware/ABOUT-SD.md) · M9 / M-E (Typ 220) · 尚無真機驗證，外置色表不在固件內。
 
 **Desktop preview 0.1 · 桌面預覽 · デスクトップ版プレビュー**  
