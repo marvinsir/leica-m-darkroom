@@ -30,3 +30,10 @@ Thanks to [LiJianle and the Leica M9 Pro Max contributors](https://github.com/Li
 ## Next development stage
 
 [Colour port research and calibration plan](COLOUR-RESEARCH.md) — all eight owned Darkroom LUTs now have an offline matrix/curve/residual approximation and numeric holdout measurements. Nothing from that simulation is inserted into the candidate. The Blackfin simulator build is being adapted to Linux with a target-specific objcopy; the complete upgrade and rollback verification remains pending.
+
+## Candidate 0.2 — first in-camera colour engineering build
+
+[CCD Classic hardware research candidate](CCD-CANDIDATE.md) · [M9 memory budget](MEMORY-BUDGET.md).
+Reuses the existing 5207 slot without growing the UPD, the processing archive,
+or the GUI buffer. The existing PROCESS archive has only 412 bytes of headroom.
+The output is experimental and is not physically validated.

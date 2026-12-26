@@ -1,0 +1,80 @@
+{
+  "status": "camera-stage model; not hardware verified",
+  "look": "CCD Classic",
+  "input": "post-tone RGB8; sRGB reference, AdobeRGB uncalibrated",
+  "table_bytes": 6084,
+  "sha256": "0e6e0d0c777227cb0d853cabd566804b40f8c236c56ef86d7711d389fbe13192",
+  "node_min": [
+    -22,
+    -24,
+    -29
+  ],
+  "node_max": [
+    17,
+    23,
+    25
+  ],
+  "at_limit": [
+    0,
+    0,
+    0
+  ],
+  "holdout": {
+    "uniform_RGB8": {
+      "uncorrected": {
+        "mean_channel": 8.2437,
+        "p95_channel": 19.0,
+        "max_channel": 33.0,
+        "rmse": 10.0713
+      },
+      "corrected": {
+        "mean_channel": 0.7916,
+        "p95_channel": 2.0,
+        "max_channel": 13.0,
+        "rmse": 1.2344
+      }
+    },
+    "shadows": {
+      "uncorrected": {
+        "mean_channel": 6.1498,
+        "p95_channel": 17.0,
+        "max_channel": 33.0,
+        "rmse": 8.303
+      },
+      "corrected": {
+        "mean_channel": 0.735,
+        "p95_channel": 2.0,
+        "max_channel": 10.0,
+        "rmse": 1.1737
+      }
+    },
+    "neutral_ramp": {
+      "uncorrected": {
+        "mean_channel": 7.3255,
+        "p95_channel": 13.0,
+        "max_channel": 15.0,
+        "rmse": 8.3587
+      },
+      "corrected": {
+        "mean_channel": 0.6823,
+        "p95_channel": 2.0,
+        "max_channel": 2.0,
+        "rmse": 0.9086
+      }
+    },
+    "saturated_grid": {
+      "uncorrected": {
+        "mean_channel": 8.0261,
+        "p95_channel": 19.0,
+        "max_channel": 33.0,
+        "rmse": 9.9775
+      },
+      "corrected": {
+        "mean_channel": 0.7874,
+        "p95_channel": 2.0,
+        "max_channel": 12.0,
+        "rmse": 1.2532
+      }
+    }
+  }
+}
