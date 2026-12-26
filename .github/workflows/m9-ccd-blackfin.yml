@@ -46,6 +46,7 @@ jobs:
           env/bin/python repo/m9/firmware/build_candidate.py --upstream upstream --base base.upd --stock upstream/firmware/stock/m9-1_216.upd --darkroom source.zip --out candidate
           echo 'fe88f57c8f6a2089579617d8fbb64dcd98a0d871aeb3735ba1eee4a724030fb7 candidate/M9-3_001.UPD' | sha256sum --check
           export OBJCOPY="$PWD/upstream/emu/build-binutils/binutils/objcopy"
+          export OBJDUMP="$PWD/upstream/emu/build-binutils/binutils/objdump"
           env/bin/pip install --quiet scipy
           env/bin/python repo/m9/firmware/build_ccd_candidate.py --tools upstream/tools --base candidate/M9-3_001.UPD --stock upstream/firmware/stock/m9-1_216.upd --residual repo/m9/firmware/ccd-classic-residual.bin --out ccd
           echo '4aa02493dd4550f95f1efd594f639d2d3ecab8e170092b11f347657cec341599 ccd/M9-3_002.UPD' | sha256sum --check
