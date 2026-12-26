@@ -73,3 +73,5 @@ python3 check.py M-Private-Darkroom-1.6.0-source.zip
 ```
 
 Published 0.1 HTML SHA-256 `5e2e5f21b3d3a2942cae5b56b8a29184e56bff746434cfcd88d42650c6e779fd`.
+
+[Chrome verification run](https://github.com/marvinsir/leica-m-darkroom/actions/runs/51990507395) checked the published files byte for byte, the four language menus, all eight LUTs in both grids, loading a local PNG, switching to the original, and page widths of 390, 768 and 1,280 CSS pixels. [Wiki publication](https://github.com/marvinsir/leica-m-darkroom/actions/runs/51990267794) verified the guide and home link after pushing.
