@@ -1,0 +1,27 @@
+name: Check offline M9 colour preview once
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/check-m9-preview-once.yml']
+permissions:
+  contents: read
+jobs:
+  test:
+    if: github.repository == 'marvinsir/leica-m-darkroom' && github.event.before == '32b7cb063994afd70ad09d60a918fbdfb7de9561'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Check public bundle against original colour tables and test interactions in Chrome
+        shell: bash
+        run: |
+          set -euo pipefail
+          git clone --depth 1 --filter=blob:none --sparse https://github.com/marvinsir/leica-m-darkroom.git repo
+          cd repo
+          git sparse-checkout set m9
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          curl -fsSL --retry 2 https://github.com/marvinsir/leica-m-darkroom/releases/download/v1.6.0/M-Private-Darkroom-1.6.0-source.zip -o source.zip
+          echo '85a6bf1ad46f7ad3d5769a17da6fe8cda43bdde30fc5b2d2fb5bc91bf433381b  source.zip' | sha256sum --check
+          echo '5e2e5f21b3d3a2942cae5b56b8a29184e56bff746434cfcd88d42650c6e779fd  m9/M9-Darkroom.html' | sha256sum --check
+          python3 -m venv env
+          env/bin/pip install --quiet numpy fonttools playwright
+          env/bin/python m9/check.py source.zip "$(which google-chrome)"
