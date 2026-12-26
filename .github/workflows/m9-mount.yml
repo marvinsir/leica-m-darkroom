@@ -38,6 +38,7 @@ jobs:
           set -euo pipefail
           git clone --depth 1 --filter=blob:none --sparse https://github.com/marvinsir/leica-m-darkroom.git repo
           git -C repo sparse-checkout set m9
+          git -C repo fetch --depth 1 origin "$GITHUB_SHA"
           git -C repo checkout --detach "$GITHUB_SHA"
           curl -fsSL --retry 1 https://leica-camera.com/sites/default/files/m9-1_216.upd -o upstream/firmware/stock/m9-1_216.upd
           curl -fsSL --retry 1 https://github.com/LiJianle/leica-m9/releases/download/v1.4/M9-2_014.UPD -o base.upd

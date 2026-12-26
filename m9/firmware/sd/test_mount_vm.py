@@ -24,6 +24,80 @@ SITE=0x38a76
 CURRENT=0x395c0
 SCRATCH=0xa573a
 
+# Simulator only. Reuse *only* the About view's row span for a validator,
+# and compare to a fixed 64-byte header in its string pool. This experiment
+# accepts one exact title, with the v1 layout and reserved bits enforced.
+TABLE=0xd3f4c
+STRINGS=0x3a64c
+
+def validator():
+    a=Asm(TABLE)
+    a.mov('P0','P4')
+    a.li('P1',STRINGS)
+    a.li('R1',16)
+    a.label('header')
+    a.ld32('R2','P0')
+    a.ld32('R3','P1')
+    a.cmp('R2','==','R3')
+    a.if_cc('reject',neg=True)
+    a.add7('P0',4)
+    a.add7('P1',4)
+    a.add7('R1',-1)
+    a.cmp('R1','==',0)
+    a.if_cc('header',neg=True)
+    a.li('R1',m9l.NODES)
+    a.ld32('R3','P1')
+    a.label('word')
+    a.ld32('R2','P0')
+    a.and_('R2','R2','R3')
+    a.cmp('R2','==',0)
+    a.if_cc('reject',neg=True)
+    a.add7('P0',4)
+    a.add7('R1',-1)
+    a.cmp('R1','==',0)
+    a.if_cc('word',neg=True)
+    a.mov('P0','P4')
+    a.li('R1',m9l.FILE_BYTES)
+    a.li('R0',0)
+    a.ld32('R3','P1',4)
+    a.label('byte')
+    a.ldb('R2','P0')
+    a.add7('P0',1)
+    # x XOR y = (x | y) - (x & y)
+    a.or_('R4','R0','R2')
+    a.and_('R0','R0','R2')
+    a.sub('R0','R4','R0')
+    a.li('R2',8)
+    a.label('bit')
+    a.btst('R0',0)
+    a.if_cc('clear',neg=True)
+    a.lsr('R0',1)
+    a.or_('R4','R0','R3')
+    a.and_('R0','R0','R3')
+    a.sub('R0','R4','R0')
+    a.jump_s('next')
+    a.label('clear')
+    a.lsr('R0',1)
+    a.label('next')
+    a.add7('R2',-1)
+    a.cmp('R2','==',0)
+    a.if_cc('bit',neg=True)
+    a.add7('R1',-1)
+    a.cmp('R1','==',0)
+    a.if_cc('byte',neg=True)
+    a.cmp('R0','==',0)
+    a.if_cc('reject',neg=True)
+    a.mov('R0','P4')
+    a.add7('R0',32)
+    a.add7('R0',32)
+    a.rts()
+    a.label('reject')
+    a.li('R0',0)
+    a.rts()
+    code=a.assemble()
+    assert len(code)<=140,len(code)
+    return code
+
 def fixture(host):
     orig=Asm(SITE)
     orig.call(CURRENT)
@@ -52,6 +126,12 @@ def fixture(host):
     a.call(0xa7a0c)
     a.li('R0',1)
     a.st32('P5',8,'R0')
+    a.ld32('R0','P5',4)
+    a.li('R1',m9l.FILE_BYTES)
+    a.cmp('R0','==','R1')
+    a.if_cc('finish',neg=True)
+    a.call(TABLE)
+    a.st32('P5',16,'R0')
     a.label('finish')
     a.li('R0',37)
     a.st32('P5',12,'R0')
@@ -63,10 +143,14 @@ def fixture(host):
     a.data(b'rb\0')
     a.align(4)
     a.label('result')
-    a.data(bytes(16))
+    a.data(bytes(20))
     code=a.assemble()
     assert len(code)<=182
     overlay=bytearray(host)
+    header=m9l.pack('Tokyo Night',bytes(m9l.PAYLOAD_BYTES))[:64]
+    checker=validator()
+    overlay[TABLE-BASE:TABLE-BASE+len(checker)]=checker
+    overlay[STRINGS-BASE:STRINGS-BASE+72]=header+struct.pack('<II',(~m9l.MASK)&0xffffffff,0xedb88320)
     call=Asm(SITE)
     call.call(SCRATCH)
     overlay[SITE-BASE:SITE-BASE+4]=call.assemble()
@@ -96,7 +180,11 @@ def run(upd,name,contents,accept):
             assert proc.returncode==0
             with (d/'ram').open('rb') as ram:
                 ram.seek(result)
-                addr,n,closed,done=struct.unpack('<4I',ram.read(16))
+                addr,n,closed,done,ptr=struct.unpack('<5I',ram.read(20))
+                assert ptr==(addr+64 if accept else 0),(name,addr,ptr,done)
+                if ptr:
+                    ram.seek(ptr)
+                    assert ram.read(m9l.PAYLOAD_BYTES)==contents[64:-4]
                 assert done==37 and 0<addr<0x4000000-m9l.READ_LIMIT and addr%4==0,(name,addr,n,closed,done)
                 assert closed==int(contents is not None)
                 expected=(contents or b'')[:m9l.READ_LIMIT]
@@ -114,12 +202,18 @@ def run(upd,name,contents,accept):
             title='fallback'
         else:
             assert accept and payload==m9l.read_file(ROOT/'bank/TOKYO.M9L')[1]
-        print(f'PASS BF547 mount {name}: {n} bytes, host decision {title}',flush=True)
+        print(f'PASS BF547 mount {name}: {n} bytes, native payload {ptr:#x}, host check {title}',flush=True)
 
 if __name__=='__main__':
     if not __debug__: raise RuntimeError('assertions required')
     upd=Path(sys.argv[1]).resolve()
     good=(ROOT/'bank/TOKYO.M9L').read_bytes()
-    for name,data in [('valid',good),('missing',None),('short',good[:-1]),
+    def mutate(idx,mask):
+        b=bytearray(good)
+        b[idx]^=mask
+        b[-4:]=struct.pack('<I',m9l.raw_crc(b[:-4]))
+        assert m9l.raw_crc(b)==0
+        return bytes(b)
+    for name,data in [('valid',good),('bad_header_crc_ok',mutate(24,1)),('bad_padding_crc_ok',mutate(63,1)),('bad_first_node_crc_ok',mutate(64,128)),('bad_last_node_crc_ok',mutate(-5,128)),('missing',None),('short',good[:-1]),
                       ('oversized',good+bytes(80)),('damaged',good[:80]+bytes([good[80]^1])+good[81:])]:
         run(upd,name,data,name=='valid')
