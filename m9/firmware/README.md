@@ -37,3 +37,13 @@ Thanks to [LiJianle and the Leica M9 Pro Max contributors](https://github.com/Li
 Reuses the existing 5207 slot without growing the UPD, the processing archive,
 or the GUI buffer. The existing PROCESS archive has only 412 bytes of headroom.
 The output is experimental and is not physically validated.
+
+## Candidate 0.1 targeted simulator verification completed
+
+[Blackfin simulator run](https://github.com/marvinsir/leica-m-darkroom/actions/runs/51992783157)
+passed for the exact 0.1 SHA-256. The upstream Simplified Chinese UI test
+produced 17 pictures and reported OK; the software SD updater successfully
+installed candidate 0.1 over upstream v1.4 and reverted 0.1 to stock 1.216.
+Both runs reported all updated partitions match and started with MENU.
+This is a targeted simulator result, not the full upstream suite or a
+physical M9/M-E test. Candidate 0.2 requires its own tests.
