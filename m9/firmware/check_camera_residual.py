@@ -11,7 +11,7 @@ from fit_camera_residual import (COUNT, SHAPE, YCC, BACK, correction,
 
 def upstream_models(path):
     source=path.read_bytes()
-    assert hashlib.sha256(source).hexdigest()=="f73511373407e48b0d00c504fc90c6bd7d2e01774a70b94ee94502ecbaebaee9", "upstream lookfix.py digest mismatch"
+    assert hashlib.sha256(source).hexdigest()=="9084759da0db597c0a47d3adff70b97b126a404cf25bd3047bfefcb021abcfcf", "upstream lookfix.py digest mismatch"
     # Only execute the four pure arithmetic functions from the pinned MIT
     # upstream source, not its firmware-building imports or other top-level code.
     allowed={"model_lookup","model_delta","model_thumb","model_jpeg"}
