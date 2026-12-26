@@ -64,3 +64,13 @@ The official stock comparison and all bounds checks should be run by CI.
 Acknowledgements: LiJianle and contributors, upstream firmware research,
 MIT; Sora Sagano, F5.6 OFL; Leica firmware/trademarks remain their owners'.
 Independent research, not affiliated with Leica Camera AG.
+
+## Independent build verification
+
+[Successful stock comparison and exact build](https://github.com/marvinsir/leica-m-darkroom/actions/runs/51994401415) ·
+[Experimental 0.2 artifact](https://github.com/marvinsir/leica-m-darkroom/actions/runs/51994401415/artifacts/17929319370)
+(seven-day retention).
+CI rebuilt the GUI base and candidate, confirmed the SHA-256, stock protected
+data, L1 reference safety checks, PROCESS margin, and model arithmetic.
+[Actual Blackfin encoder and dual-output test run](https://github.com/marvinsir/leica-m-darkroom/actions/runs/51994401424)
+is separate. Hardware and full upgrade/rollback validation remain pending.

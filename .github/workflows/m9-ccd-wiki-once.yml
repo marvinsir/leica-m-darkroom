@@ -1,0 +1,40 @@
+name: Add CCD Classic candidate and memory limits to Wiki
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/m9-ccd-wiki-once.yml']
+permissions:
+  contents: write
+jobs:
+  publish:
+    if: github.repository == 'marvinsir/leica-m-darkroom' && github.event.before == 'b4ca036b38cbd446a96c8882a3ac97b984ad9ac0'
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: Preserve existing guide and append candidate 0.2
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh auth setup-git --hostname github.com
+          git clone --depth 1 https://github.com/marvinsir/leica-m-darkroom.wiki.git wiki
+          cd wiki
+          test -f M9-Darkroom-Edition.md
+          ! grep -Fq 'M9-3_002.UPD' M9-Darkroom-Edition.md
+          cat >> M9-Darkroom-Edition.md <<'DOC'
+
+          ## Candidate 0.2 — CCD Classic / 機內色彩實作
+
+          [Technical report](https://github.com/marvinsir/leica-m-darkroom/blob/main/m9/firmware/CCD-CANDIDATE.md) · [M9 memory budget](https://github.com/marvinsir/leica-m-darkroom/blob/main/m9/firmware/MEMORY-BUDGET.md) · [CI artifact](https://github.com/marvinsir/leica-m-darkroom/actions/runs/51994401415/artifacts/17929319370)
+
+          M9-3_002.UPD, 9,555,428 bytes, same size as 0.1. The PROCESS RAM archive occupies 4,193,892 of 4,194,304 bytes, leaving **412 bytes**. The aligned font/translation RAM leaves 13,568 bytes before the grain/date area. Do not equate flash headroom with processing RAM.
+
+          第一個機內色彩試作 CCD Classic，以 CCD 短名稱取代既有 5207 色彩槽，沿用 6,084 bytes 的 YCbCr 原生修正表。保留關閉及 800T；沒有新增分區或緩衝區。已通過獨立 CI 原廠保護區、封裝完整性及記憶體限制檢查。實機與完整模擬器測試尚未完成。僅供技術研究及後續硬件測試。
+
+          Thanks to [LiJianle and the upstream contributors](https://github.com/LiJianle/leica-m9), whose JPEG colour research and documented memory limits make reuse of the existing colour slot possible. Independent experimental project; no Leica affiliation.
+          DOC
+          git add M9-Darkroom-Edition.md
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'Document CCD Classic candidate, fixed memory budget and upstream credit'
+          git push origin HEAD
+          git fetch origin HEAD
+          git show FETCH_HEAD:M9-Darkroom-Edition.md | grep -F 'M9-3_002.UPD'
