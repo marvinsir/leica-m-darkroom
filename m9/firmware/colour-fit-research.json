@@ -1,0 +1,159 @@
+{
+  "status": "offline-sRGB-only; not camera tables",
+  "source_sha256": "85a6bf1ad46f7ad3d5769a17da6fe8cda43bdde30fc5b2d2fb5bc91bf433381b",
+  "test_points_per_look": 106753,
+  "looks": [
+    {
+      "look": "CCD Classic",
+      "matrix_only": {
+        "mean_channel": 5.8379,
+        "p95_channel": 16.3378,
+        "max_channel": 61.0508,
+        "rmse": 8.2749
+      },
+      "with_17_cube_residual": {
+        "mean_channel": 0.3845,
+        "p95_channel": 1.1251,
+        "max_channel": 6.692,
+        "rmse": 0.5749
+      },
+      "signed_residual_clipped_channels": 0,
+      "maximum_residual_code": 61,
+      "nominal_payload_bytes": 16823,
+      "residual_i8_sha256": "b21a4600998b2abbda8788f123b92f7a073be99587442607edb8d0cf62ff8d08"
+    },
+    {
+      "look": "Forest Chrome",
+      "matrix_only": {
+        "mean_channel": 6.7525,
+        "p95_channel": 17.6422,
+        "max_channel": 88.2227,
+        "rmse": 9.3154
+      },
+      "with_17_cube_residual": {
+        "mean_channel": 0.371,
+        "p95_channel": 1.0367,
+        "max_channel": 4.5527,
+        "rmse": 0.5269
+      },
+      "signed_residual_clipped_channels": 0,
+      "maximum_residual_code": 88,
+      "nominal_payload_bytes": 16823,
+      "residual_i8_sha256": "e12d0493825e718059090672a78c999bc1bb5e5e50d58da37e19f24cc5bddf47"
+    },
+    {
+      "look": "Amber Negative",
+      "matrix_only": {
+        "mean_channel": 6.6948,
+        "p95_channel": 22.4387,
+        "max_channel": 96.5622,
+        "rmse": 10.6228
+      },
+      "with_17_cube_residual": {
+        "mean_channel": 0.3752,
+        "p95_channel": 0.9641,
+        "max_channel": 11.9967,
+        "rmse": 0.5808
+      },
+      "signed_residual_clipped_channels": 0,
+      "maximum_residual_code": 97,
+      "nominal_payload_bytes": 16823,
+      "residual_i8_sha256": "31faebba9415fb3f51f96f6a7d62f41ce769a564a8aead7bc197af94e2ae4ff4"
+    },
+    {
+      "look": "Tokyo Night",
+      "matrix_only": {
+        "mean_channel": 6.6928,
+        "p95_channel": 19.4004,
+        "max_channel": 62.7967,
+        "rmse": 9.4862
+      },
+      "with_17_cube_residual": {
+        "mean_channel": 0.3922,
+        "p95_channel": 1.1469,
+        "max_channel": 7.2453,
+        "rmse": 0.5873
+      },
+      "signed_residual_clipped_channels": 0,
+      "maximum_residual_code": 63,
+      "nominal_payload_bytes": 16823,
+      "residual_i8_sha256": "99df1cadcb6fb64bd6451c15174c949275b623d80f1224e8a839662123a0ebc6"
+    },
+    {
+      "look": "Silver Gelatin",
+      "matrix_only": {
+        "mean_channel": 6.666,
+        "p95_channel": 20.3271,
+        "max_channel": 58.538,
+        "rmse": 9.4425
+      },
+      "with_17_cube_residual": {
+        "mean_channel": 0.2942,
+        "p95_channel": 0.7053,
+        "max_channel": 2.2401,
+        "rmse": 0.3707
+      },
+      "signed_residual_clipped_channels": 0,
+      "maximum_residual_code": 58,
+      "nominal_payload_bytes": 16823,
+      "residual_i8_sha256": "28e69939367f5d42845f5c5246e8fe94a9947f34a8088e6ea9eb7ca857f2c1b5"
+    },
+    {
+      "look": "Portrait 160",
+      "matrix_only": {
+        "mean_channel": 6.0274,
+        "p95_channel": 20.8286,
+        "max_channel": 81.8953,
+        "rmse": 9.8191
+      },
+      "with_17_cube_residual": {
+        "mean_channel": 0.3371,
+        "p95_channel": 0.8169,
+        "max_channel": 11.0905,
+        "rmse": 0.4834
+      },
+      "signed_residual_clipped_channels": 0,
+      "maximum_residual_code": 82,
+      "nominal_payload_bytes": 16823,
+      "residual_i8_sha256": "502ee1e0ba3f8dd8f4ebaddd7fbd7a06e4feea6f0a13a23dba68260b92fa8f46"
+    },
+    {
+      "look": "Cinema 250",
+      "matrix_only": {
+        "mean_channel": 5.8442,
+        "p95_channel": 18.4178,
+        "max_channel": 78.6301,
+        "rmse": 8.9788
+      },
+      "with_17_cube_residual": {
+        "mean_channel": 0.3856,
+        "p95_channel": 1.017,
+        "max_channel": 14.4999,
+        "rmse": 0.6172
+      },
+      "signed_residual_clipped_channels": 0,
+      "maximum_residual_code": 80,
+      "nominal_payload_bytes": 16823,
+      "residual_i8_sha256": "aec65086b5a8be6f01a8ec1066a1028ad3118c31bfd0d97f70f28c2d47acedd8"
+    },
+    {
+      "look": "Tungsten 500",
+      "matrix_only": {
+        "mean_channel": 6.0607,
+        "p95_channel": 16.471,
+        "max_channel": 41.7642,
+        "rmse": 8.2866
+      },
+      "with_17_cube_residual": {
+        "mean_channel": 0.4042,
+        "p95_channel": 1.1908,
+        "max_channel": 10.9534,
+        "rmse": 0.6308
+      },
+      "signed_residual_clipped_channels": 0,
+      "maximum_residual_code": 42,
+      "nominal_payload_bytes": 16823,
+      "residual_i8_sha256": "48f72135d8739ef20279a81e00bc78b0f24f907001ae81a437fb19b239a65542"
+    }
+  ]
+}

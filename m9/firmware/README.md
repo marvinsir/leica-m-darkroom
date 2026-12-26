@@ -26,3 +26,7 @@ Thanks to [LiJianle and the Leica M9 Pro Max contributors](https://github.com/Li
 - Both font tables have 67 F5.6 substitutions with original metrics preserved. 32 Japanese translations added; two Chinese entries improved. Other translations were omitted for width or missing-glyph concerns.
 - PWAD/TRANS/UPD round-trip identical, CRC valid. Only GUI/FONT1, GUI/FONT2 and GUI/TRANS differ from upstream. The buffer before the grain/date area has 13,568 bytes remaining.
 - Physical camera and full upstream suite unverified.
+
+## Next development stage
+
+[Colour port research and calibration plan](COLOUR-RESEARCH.md) — all eight owned Darkroom LUTs now have an offline matrix/curve/residual approximation and numeric holdout measurements. Nothing from that simulation is inserted into the candidate. The Blackfin simulator build is being adapted to Linux with a target-specific objcopy; the complete upgrade and rollback verification remains pending.
