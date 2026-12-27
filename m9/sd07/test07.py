@@ -116,8 +116,44 @@ def mount(upd):
                     ram.seek(ptr)
                     assert ram.read(len(good)-64)==b[64:]
     print('PASS bank valid 5 rejected')
+def quick(upd):
+    from build07 import BANK as blob
+    with tempfile.TemporaryDirectory() as tmp:
+        d=Path(tmp)
+        src=d/'chart.dng'
+        chart(src)
+        e=ct.Cam(str(upd),tmp,str(src))
+        insert(e.sd,blob,d)
+        with e:
+            def verify(i):
+                val=e.peek(0xc0a6c,0x4a944)
+                print('quick',i,val,flush=True)
+                assert val==[i,1]
+            e.ready()
+            verify(0)
+            e.down('key_x');e.sleep(600)
+            photo(e.settle(),'QUICK0')
+            photo(e.tap('left'),'QUICK1')
+            for i in range(1,8):
+                frame=e.wheel(1)
+                if i in (1,4,7):photo(frame,'QUICKL'+str(i))
+                verify(i)
+            e.wheel(-3);verify(4)
+            e.up('key_x');e.sleep(1000)
+            e.off();e.ready();verify(4)
+            photo(e.tap('info'),'INFO4')
+            e.down('key_x');e.sleep(600)
+            photo(e.settle(),'RECALL')
+            e.wheel(-4);verify(0)
+            e.up('key_x');e.sleep(1000)
+            e.off();e.ready();verify(0)
+            e.off()
+            assert not e.crashed()
+            print('PASS DELETE wheel, TYO recall, Off recall')
+
 if __name__=='__main__':
     assert __debug__
     upd=Path(sys.argv[1]).resolve()
     if sys.argv[2]=='mount':mount(upd)
+    elif sys.argv[2]=='quick':quick(upd)
     else:shoot(upd,sys.argv[2])

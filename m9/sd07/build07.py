@@ -176,7 +176,17 @@ def build(raw):
     ctrl=old["BF547"][MENU+136-BASE:MENU+204-BASE]+vm.match_footer()
     assert ctrl[40:68]==b''.join(vm.CRCS)
     put(MENU+180,ctrl,116)
-    put(VALID,vm.validator(),148)
+    put(VALID,vm.validator(),136)
+    # Film dispatch previously accepted 0..5. Keep the existing bounds
+    # on the other two rows (grain 4 choices, date 6).
+    a=Asm(0x60ddc)
+    a.li('R0',8);a.cmp('R3','==',0);a.jump_l(VALID+136)
+    put(a.org,a.assemble(),8)
+    a=Asm(VALID+136)
+    a.if_cc('bound')
+    a.add('R0','R3','R3');a.add7('R0',2)
+    a.label('bound');a.jump_l(0x60de4)
+    put(a.org,a.assemble(),12)
     put(MOUNT,loader(),190)
     put(CHECK,check(),66)
     b,labels,tail=gates()

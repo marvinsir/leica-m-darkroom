@@ -10,7 +10,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        test: [MENU, CCD, TOKYO, TUNGSTEN, mount, probe, 'OFF', BAD, NONE, upgrade, rollback]
+        test: [MENU, quick, CCD, TOKYO, TUNGSTEN, mount, probe, 'OFF', BAD, NONE, upgrade, rollback]
     runs-on: ubuntu-latest
     timeout-minutes: 45
     steps:
