@@ -1,0 +1,72 @@
+name: M9 0.6 native SD shot-state and JPEG tests
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/m9-probe06.yml']
+permissions:
+  contents: read
+jobs:
+  simulator:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - name: Build pinned upstream simulator
+        shell: bash
+        run: |
+          set -euo pipefail
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends binutils-multiarch build-essential bison flex texinfo libexpat1-dev zlib1g-dev libgmp-dev libmpfr-dev mtools
+          git clone --filter=blob:none https://github.com/LiJianle/leica-m9.git upstream
+          cd upstream
+          git checkout --detach 647619d617c79f3dab7c5895c4c6dabad3b47cac
+          mkdir -p emu/src emu/dl emu/build-sim firmware/stock
+          curl -fsSL --retry 1 https://ftp.gnu.org/gnu/gdb/gdb-16.3.tar.xz -o emu/dl/gdb-16.3.tar.xz
+          tar -xJf emu/dl/gdb-16.3.tar.xz -C emu/src
+          (cd emu/build-sim && ../src/gdb-16.3/configure --target=bfin-elf --with-system-zlib --enable-sim-hardware --enable-sim-trace --disable-gdb --disable-gdbserver --disable-binutils --disable-ld --disable-gas --disable-gprof --disable-gold --disable-nls --disable-werror --enable-sim)
+          sh emu/patch-sim.sh
+          make -j"$(nproc)" -C emu/build-sim all-sim CFLAGS="-O3 -march=native"
+          # Host multiarch objcopy does not include Blackfin on Ubuntu.
+          curl -fsSL --retry 2 https://ftp.gnu.org/gnu/binutils/binutils-2.44.tar.xz -o emu/dl/binutils-2.44.tar.xz
+          tar -xJf emu/dl/binutils-2.44.tar.xz -C emu/src
+          mkdir emu/build-binutils
+          (cd emu/build-binutils && ../src/binutils-2.44/configure --target=bfin-elf --disable-nls --disable-werror --disable-gdb --disable-gas --disable-ld --disable-gprof --disable-gprofng --disable-gold --disable-sim)
+          make -j"$(nproc)" -C emu/build-binutils all-binutils
+          emu/build-binutils/binutils/objcopy --info | grep -i 'elf32-bfin' 
+      - name: Rebuild exact candidate, verify boot/menu and SD updater
+        shell: bash
+        run: |
+          set -euo pipefail
+          git clone --depth 1 --filter=blob:none --sparse https://github.com/marvinsir/leica-m-darkroom.git repo
+          git -C repo sparse-checkout set m9
+          git -C repo fetch --depth 1 origin "$GITHUB_SHA"
+          git -C repo checkout --detach "$GITHUB_SHA"
+          curl -fsSL --retry 1 https://leica-camera.com/sites/default/files/m9-1_216.upd -o upstream/firmware/stock/m9-1_216.upd
+          curl -fsSL --retry 1 https://github.com/LiJianle/leica-m9/releases/download/v1.4/M9-2_014.UPD -o base.upd
+          curl -fsSL --retry 1 https://github.com/marvinsir/leica-m-darkroom/releases/download/v1.6.0/M-Private-Darkroom-1.6.0-source.zip -o source.zip
+          python3 -m venv env
+          env/bin/pip install --quiet pillow fonttools numpy scipy
+          env/bin/python repo/m9/firmware/build_candidate.py --upstream upstream --base base.upd --stock upstream/firmware/stock/m9-1_216.upd --darkroom source.zip --out candidate
+          env/bin/python repo/m9/test05/build05.py --translated candidate/M9-3_001.UPD --tools upstream/tools --base base.upd --stock upstream/firmware/stock/m9-1_216.upd --source source.zip --out ui05
+          echo '912fd6a58a6c99bc2351562c2729c019882010c3b858dd782ba9635e8db935bb ui05/M9-3_005.UPD' | sha256sum --check
+          export OBJCOPY="$PWD/upstream/emu/build-binutils/binutils/objcopy"
+          # Upstream's simulator mounts a sparse test FAT image using macOS utilities.
+          # On Linux, mtools writes ONLY the named temporary image at its documented 4 MiB partition offset.
+          cat > upstream/tools/update_linux.py <<'PY'
+          import subprocess
+          import sys
+          import upgradetest
+          def card(img, upd, name):
+              subprocess.check_call(['mcopy','-i',img+'@@4194304',upd,'::'+name])
+          upgradetest.card = card
+          upgradetest.main()
+          PY
+          export PATH="$PWD/env/bin:$PATH"
+          export PYTHONPATH="$PWD/upstream/tools:$PWD/upstream/emu"
+          env/bin/python repo/m9/sd06/build06.py ui05/M9-3_005.UPD sd06
+          fw=sd06/M9-3_006.UPD
+          echo '6811ff4927cdfe4c88660173bdfab7794da29fe0bcb28e632fd881be13b4f1a5 sd06/M9-3_006.UPD' | sha256sum --check
+          export OBJDUMP="$PWD/upstream/emu/build-binutils/binutils/objdump"
+          mkdir -p upstream/work/unpacked upstream/emu/work/t3
+          env/bin/python upstream/tools/m9fw.py unpack upstream/firmware/stock/m9-1_216.upd upstream/work/unpacked
+          env/bin/python upstream/emu/mkflash.py upstream/firmware/stock/m9-1_216.upd --out upstream/emu/work/t3 --force
+          env/bin/python repo/m9/sd06/probe06.py "$fw"
