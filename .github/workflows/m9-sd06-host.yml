@@ -1,0 +1,27 @@
+name: M9 0.6 offline selector and SD lifecycle model
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/m9-sd06-host.yml']
+permissions:
+  contents: read
+jobs:
+  selector:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - name: Verify file exports, numerical rendering and concurrent shot model
+        run: |
+          set -euo pipefail
+          git clone --depth 1 --filter=blob:none --sparse https://github.com/marvinsir/leica-m-darkroom.git repo
+          cd repo
+          git sparse-checkout set m9
+          git fetch --depth 1 origin "$GITHUB_SHA"
+          git checkout --detach "$GITHUB_SHA"
+          gcc -std=c11 -O2 -Wall -Wextra -Werror -fsanitize=address,undefined m9/sd06/*.c m9/firmware/sd/m9l_validate.c -o card_test
+          ./card_test m9/firmware/sd/bank/*.M9L
+          python3 -m venv venv
+          venv/bin/pip install -q numpy scipy fonttools pillow playwright
+          venv/bin/python m9/sd06/prepare.py colors
+          sha256sum colors/START.html
+          venv/bin/python m9/sd06/verify_viewer.py colors/START.html "$(which google-chrome)"
