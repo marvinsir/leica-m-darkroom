@@ -20,6 +20,8 @@ Open START.html on a computer and compare seven looks on your own photo. Load an
 
 [使い方](https://github.com/marvinsir/leica-m-darkroom/wiki/M9-04-ja) · [全40種類](https://github.com/marvinsir/leica-m-darkroom/wiki/M9-04-Color-ja)
 
-[Simulation · 模擬驗證 · 検証記録](https://github.com/marvinsir/leica-m-darkroom/actions/runs/52012397427) · [Credits · 公開致謝 · 謝辞](https://github.com/marvinsir/leica-m-darkroom/blob/m9-v0.4-preview.1/m9/preview04/CREDITS.md)
+[Simulation · 模擬驗證 · 検証記録](https://github.com/marvinsir/leica-m-darkroom/actions/runs/52012397427) · [Credits · 公開致謝 · 謝辞](https://github.com/marvinsir/leica-m-darkroom/blob/main/m9/preview04/CREDITS.md)
 
 © 2026 Marvin (marvinsir). Thanks to LiJianle and contributors, ZexinLiu725 and Sora Sagano. Independent project, unaffiliated with Leica Camera AG.
+
+[Leica M9 (front)](https://commons.wikimedia.org/wiki/File:Leica_M9_(front).jpg) © Andrew Xu · [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0/) · Full photograph in a new trilingual poster layout.

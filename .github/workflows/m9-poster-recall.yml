@@ -1,0 +1,70 @@
+name: Replace M9 0.4 illustrations with credited real photographs
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/m9-poster-recall.yml']
+permissions:
+  contents: write
+jobs:
+  refresh:
+    if: github.repository == 'marvinsir/leica-m-darkroom' && github.event.before == '5dd65be056a2d89e0fa8dadf4f04179c40e05360'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Rebuild poster bundle and replace only the three posters, their guide archive and checksums
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: marvinsir/leica-m-darkroom
+        run: |
+          set -euo pipefail
+          tag=m9-v0.4-preview.1
+          gh auth setup-git --hostname github.com
+          git clone --depth 1 --filter=blob:none --sparse https://github.com/marvinsir/leica-m-darkroom.git repo
+          git -C repo sparse-checkout set m9
+          test "$(git -C repo rev-parse HEAD)" = "$GITHUB_SHA"
+          git clone --depth 1 https://github.com/marvinsir/leica-m-darkroom.wiki.git wiki
+          gh api "repos/$GH_REPO/releases/tags/$tag" > old.json
+          mkdir dist
+          PYTHONPATH=repo/m9/preview04 python3 - <<'PY'
+          from pathlib import Path
+          import json,os
+          from package import makezip,sha
+          root=Path('repo/m9/preview04')
+          dist=Path('dist')
+          old=json.loads(Path('old.json').read_text())
+          assert old['id']==498893496 and old['prerelease']
+          base={a['name']:a['digest'][7:] for a in old['assets'] if a['name']!='SHA256SUMS.txt'}
+          assert len(base)==6 and base['M9-Posters-Guides-0.4-p1.zip']=='9e3aeb83f487fb61333624f348613cbca1c1010e16fd3664b8196c4290fcf931'
+          files={p.name:p.read_bytes() for p in root.glob('*.md') if p.name!='Release.md'}
+          for lang in ('zh-Hant','en','ja'):
+              file='Poster-'+lang+'.jpg'
+              b=(root/file).read_bytes()
+              assert sha(b)!=base[file] and b[:2]==b'\xff\xd8'
+              (dist/file).write_bytes(b)
+              files[file]=b
+              page=Path('wiki/M9-04-'+lang+'.md')
+              txt=page.read_text()
+              prev='/m9-v0.4-preview.1/m9/preview04/'+file
+              assert txt.count(prev)==1
+              page.write_text(txt.replace(prev,'/'+os.environ['GITHUB_SHA']+'/m9/preview04/'+file).replace('/blob/m9-v0.4-preview.1/m9/preview04/CREDITS.md','/blob/main/m9/preview04/CREDITS.md')+'\n[Photo © Andrew Xu · CC BY-SA 2.0](https://github.com/marvinsir/leica-m-darkroom/blob/main/m9/preview04/CREDITS.md)\n')
+          page=Path('wiki/M9-Darkroom-Edition.md')
+          page.write_text(page.read_text().replace('/blob/m9-v0.4-preview.1/m9/preview04/CREDITS.md','/blob/main/m9/preview04/CREDITS.md'))
+          assert len(files)==11
+          makezip(dist/'M9-Posters-Guides-0.4-p1.zip',files)
+          for p in dist.iterdir():base[p.name]=sha(p.read_bytes())
+          (dist/'SHA256SUMS.txt').write_text(''.join(base[n]+'  '+n+'\n' for n in sorted(base)))
+          PY
+          gh release upload "$tag" dist/* --clobber
+          gh release edit "$tag" --notes-file repo/m9/preview04/Release.md
+          cd wiki
+          git add M9-04-zh-Hant.md M9-04-ja.md M9-04-en.md M9-Darkroom-Edition.md
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'Show the real black Leica M9 in all three guides and credit Andrew Xu'
+          git push origin HEAD
+          git fetch origin HEAD
+          for file in M9-04-zh-Hant.md M9-04-ja.md M9-04-en.md M9-Darkroom-Edition.md; do git show "FETCH_HEAD:$file" | cmp - "$file"; done
+          cd ..
+          gh release download "$tag" --dir verify
+          (cd verify && sha256sum -c SHA256SUMS.txt)
+          for file in dist/*; do cmp "$file" "verify/$(basename "$file")"; done
+          echo 'Wiki and all release files verified'

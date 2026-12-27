@@ -9,8 +9,12 @@
 - [M Private Darkroom 1.6.0](https://github.com/marvinsir/leica-m-darkroom/releases/tag/v1.6.0) supplies the original 33³ sRGB tables. Current Android guide for this release is [1.6.1](https://github.com/marvinsir/leica-m-darkroom/releases/tag/v1.6.1).
 - [Build and simulator checks](https://github.com/marvinsir/leica-m-darkroom/actions/runs/52012397427) · [0.3 base reproduction](https://github.com/marvinsir/leica-m-darkroom/blob/main/.github/workflows/m9-about.yml) · [0.4 workflow](https://github.com/marvinsir/leica-m-darkroom/blob/main/.github/workflows/m9-preview04.yml)
 
-感謝各位公開研究與工具。海報為原創插畫，實機效果仍待驗證。商標與第三方內容歸各權利人所有。獨立專案，與 Leica Camera AG 無隸屬關係。
+## Photography · 海報攝影 · ポスター写真
 
-研究成果とツールを公開してくださった皆様に感謝します。ポスターはイラストです。実機での確認はこれからです。商標等は各権利者に帰属します。Leica Camera AGとは無関係の個人プロジェクトです。
+[Leica M9 (front)](https://commons.wikimedia.org/wiki/File:Leica_M9_(front).jpg) © [Andrew Xu](https://www.flickr.com/photos/andrew_xjy/6835016637/) · 6 January 2012 · [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0/). The full photograph is scaled proportionally and placed in a new layout with type and color swatches. No crop, camera redraw or LUT applied. The three poster compositions are shared under [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0/). This applies to the posters, not the software, firmware, standalone logos or LUTs.
 
-Poster artwork is illustrative. Hardware untested. Marks and third-party materials belong to their respective owners. Independent project with no Leica Camera AG affiliation or endorsement.
+繁中、英文和日文海報採用 Andrew Xu 的黑色 Leica M9 搭配 50mm Summilux 實機照片。原照等比例排版，未裁切或套色。海報採 CC BY-SA 2.0 授權。照片僅展示相機外觀，未以實機驗證固件。
+
+ポスターには Andrew Xu 氏が撮影した黒の Leica M9 と Summilux 50mm の写真を使用しました。トリミングや色調補正は行わず、縦横比を保って配置しています。ポスターは CC BY-SA 2.0 で公開します。ファームウェアは実機未検証です。
+
+Independent project by Marvin. No endorsement by the photographer or Leica Camera AG. Marks and third-party materials belong to their respective owners.

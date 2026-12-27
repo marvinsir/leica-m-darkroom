@@ -28,7 +28,9 @@ Independent project by Marvin. No affiliation with Leica Camera AG. Poster scene
 
 | 繁體中文 | English | 日本語 |
 |---|---|---|
-| [<img width="255" src="m9/preview04/Poster-zh-Hant.jpg" alt="七種色彩">](m9/preview04/Color-zh-Hant.md) | [<img width="255" src="m9/preview04/Poster-en.jpg" alt="Seven looks">](m9/preview04/Color-en.md) | [<img width="255" src="m9/preview04/Poster-ja.jpg" alt="七つの色">](m9/preview04/Color-ja.md) |
+| [<img width="255" src="m9/preview04/Poster-zh-Hant.jpg?photo=andrew-xu" alt="七種色彩">](m9/preview04/Poster-zh-Hant.jpg) | [<img width="255" src="m9/preview04/Poster-en.jpg?photo=andrew-xu" alt="Seven looks">](m9/preview04/Poster-en.jpg) | [<img width="255" src="m9/preview04/Poster-ja.jpg?photo=andrew-xu" alt="七つの色">](m9/preview04/Poster-ja.jpg) |
+
+[Photo © Andrew Xu · CC BY-SA 2.0](m9/preview04/CREDITS.md) · [40 款色彩](m9/preview04/Color-zh-Hant.md) · [40 looks](m9/preview04/Color-en.md) · [全40種類](m9/preview04/Color-ja.md)
 
 電腦從 SD 卡選色，建置時固定一款。尚無機內換色或實機驗證。 · Desktop and build-time selection only. Hardware untested. · PCで選択し、ビルド時に1種類を指定。実機未検証。
 
