@@ -1,0 +1,82 @@
+name: Publish verified M9 SD Only 0.6 Test 1
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/m9-release06.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  release:
+    if: github.repository == 'marvinsir/leica-m-darkroom' && github.event.before == '6ae0b9c9d920562affe484dbe4850b3d0acf8c6e'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: write
+      actions: read
+    env:
+      GH_REPO: marvinsir/leica-m-darkroom
+      TAG: m9-v0.6-test.1
+      ASSET: M9-SD-Only-0.6-Test1.zip
+    steps:
+      - name: Confirm all three tests ran on the expected commits
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          check_run() {
+            test "$(gh api "repos/$GH_REPO/actions/runs/$1" --jq '.head_sha + "/" + .conclusion')" = "$2/success"
+          }
+          check_run 52059555766 51309d18a55d04b00951e83b1824b5142e6a3482
+          check_run 52059745188 0b07c7d6f0c5fc2765ad25cf0905eed9db4a027d
+          check_run 52059861303 cc32950d577fca4640c7d4f58a1b3db736289362
+      - name: Rebuild Test 1 and compare both firmware and full archive to the original
+        run: |
+          set -euo pipefail
+          git clone --filter=blob:none --sparse "https://github.com/$GH_REPO.git" repo
+          git -C repo sparse-checkout set m9
+          git -C repo checkout --detach "$GITHUB_SHA"
+          git clone --filter=blob:none --sparse https://github.com/LiJianle/leica-m9.git upstream
+          git -C upstream sparse-checkout set tools emu
+          git -C upstream checkout --detach 647619d617c79f3dab7c5895c4c6dabad3b47cac
+          curl -fsSL --retry 3 "https://github.com/$GH_REPO/releases/download/m9-v0.5-test.1/M9-UI-0.5-Test1.zip" -o input.zip
+          echo '76e2d24e228ac4d2a6821cd8470513a824156879a53871646712e78f1be6fca1  input.zip' | sha256sum -c
+          unzip -p input.zip M9-3_005.UPD > base.upd
+          export PYTHONPATH="$PWD/upstream/tools:$PWD/upstream/emu"
+          python3 repo/m9/sd06/build06.py base.upd build
+          echo '6811ff4927cdfe4c88660173bdfab7794da29fe0bcb28e632fd881be13b4f1a5  build/M9-3_006.UPD' | sha256sum -c
+          python3 repo/m9/sd06/package06.py build/M9-3_006.UPD dist
+          echo "313f97c42c49947adb3bbb0d1262a26ed625d3290616d35d49e44b8ffd79e613  dist/$ASSET" | sha256sum -c
+      - name: Publish prerelease and verify anonymous downloads
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh release create "$TAG" "dist/$ASSET" dist/SHA256SUMS.txt --target "$GITHUB_SHA" --prerelease --latest=false --title 'M Private Darkroom · M9 0.6 SD Only · Test 1' --notes-file repo/m9/sd06/Release.md
+          mkdir verify
+          for file in "$ASSET" SHA256SUMS.txt; do
+            curl -fsSL --retry 6 --retry-all-errors "https://github.com/$GH_REPO/releases/download/$TAG/$file" -o "verify/$file"
+            cmp "dist/$file" "verify/$file"
+          done
+          (cd verify && sha256sum -c SHA256SUMS.txt)
+          unzip -q "verify/$ASSET" -d testkit
+          (cd testkit && sha256sum -c SHA256SUMS.txt)
+          cmp testkit/FIRMWARE/M9-3_006.UPD build/M9-3_006.UPD
+          echo 'Public ZIP, all contents and UPD verified'
+      - name: Link the release and instructions from the wiki
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh auth setup-git --hostname github.com
+          git clone --depth 1 "https://github.com/$GH_REPO.wiki.git" wiki
+          python3 repo/m9/sd06/wiki06.py wiki
+          cd wiki
+          git add M9-06-*.md Home.md M9-Darkroom-Edition.md
+          if ! git diff --cached --quiet; then
+            git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'Add 0.6 SD Only test kit and guides in three languages'
+            git push origin HEAD
+          fi
+          git fetch origin HEAD
+          for f in M9-06-*.md Home.md M9-Darkroom-Edition.md; do git show "FETCH_HEAD:$f" | cmp - "$f"; done
+          echo 'Wiki verified'
