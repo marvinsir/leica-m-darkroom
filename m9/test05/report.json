@@ -1,0 +1,46 @@
+{
+  "file": "M9-3_005.UPD",
+  "sha256": "912fd6a58a6c99bc2351562c2729c019882010c3b858dd782ba9635e8db935bb",
+  "bytes": 9555428,
+  "base_sha256": "66831ecb0c96d197b0b6f9f0be00728f7ce970da5beac6d251aceb3ab68be79e",
+  "limits": [
+    "FPGA     150176 /   262144 bytes flash (57%)",
+    "BF561    294592 /   524288 bytes flash (56%)",
+    "GUI     3657688 /  5242880 bytes flash (69%)",
+    "LUTS    4366944 /  5242880 bytes flash (83%)",
+    "BODY     143418 /   262144 bytes flash (54%)",
+    "RAM     3388416 /  4194304 bytes for FONT1+FONT2+TRANS (80%)",
+    "RAM     3388416 /  3401984 bytes before the grain / date buffer 0x175b000 (13568 left)"
+  ],
+  "changed": [
+    "BF547",
+    "GUI/FONT1",
+    "GUI/FONT2",
+    "GUI/TRANS"
+  ],
+  "glyphs": {
+    "GUI/FONT1": "-./0123456789:ABCDEFGHIJKLMNOPQRSTUVWXYZ_abcdefghijklmnopqrstuvwxyz",
+    "GUI/FONT2": "-./0123456789:ABCDEFGHIJKLMNOPQRSTUVWXYZ_abcdefghijklmnopqrstuvwxyz"
+  },
+  "logo_ranges": [
+    [
+      715341,
+      717061
+    ],
+    [
+      1425818,
+      1425824
+    ],
+    [
+      65517,
+      65569
+    ],
+    [
+      1425830,
+      1425836
+    ]
+  ],
+  "tran_sha256": "c1a90eefc6c9dfd18d770cc6690e39c6b60be29045db23991b4f6f1cf69b20c4",
+  "lut_sha256": "e6db9a4df03bd3632584541c78e324c86178de69d12536530d3c4de834bd46b3",
+  "physical_test": false
+}

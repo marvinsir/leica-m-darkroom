@@ -1,0 +1,64 @@
+name: Publish verified M9 localized 0.5 hardware test
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/m9-release05.yml']
+permissions:
+  contents: write
+  actions: read
+jobs:
+  release:
+    if: github.repository == 'marvinsir/leica-m-darkroom' && github.event.before == '6374f3fc066532c5952e57a7e4263201b1c4f57a'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Confirm exact localized simulator test run
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          test "$(gh api repos/$GITHUB_REPOSITORY/actions/runs/52056508469 --jq '.head_sha + "/" + .conclusion')" = '100a7f9a1b780eefb3a6d47c662ddf7aba7c5062/success'
+      - name: Rebuild and verify exact release
+        run: |
+          set -euo pipefail
+          git clone --filter=blob:none https://github.com/LiJianle/leica-m9.git upstream
+          git -C upstream checkout --detach 647619d617c79f3dab7c5895c4c6dabad3b47cac
+          mkdir -p upstream/firmware/stock
+          git clone --depth 1 --filter=blob:none --sparse https://github.com/marvinsir/leica-m-darkroom.git repo
+          git -C repo sparse-checkout set m9
+          git -C repo fetch --depth 1 origin "$GITHUB_SHA"
+          git -C repo checkout --detach "$GITHUB_SHA"
+          curl -fsSL --retry 1 https://leica-camera.com/sites/default/files/m9-1_216.upd -o upstream/firmware/stock/m9-1_216.upd
+          curl -fsSL --retry 1 https://github.com/LiJianle/leica-m9/releases/download/v1.4/M9-2_014.UPD -o base.upd
+          curl -fsSL --retry 1 https://github.com/marvinsir/leica-m-darkroom/releases/download/v1.6.0/M-Private-Darkroom-1.6.0-source.zip -o source.zip
+          python3 -m venv env
+          env/bin/pip install --quiet pillow fonttools numpy scipy
+          env/bin/python repo/m9/firmware/build_candidate.py --upstream upstream --base base.upd --stock upstream/firmware/stock/m9-1_216.upd --darkroom source.zip --out candidate
+          env/bin/python repo/m9/test05/build05.py --translated candidate/M9-3_001.UPD --tools upstream/tools --base base.upd --stock upstream/firmware/stock/m9-1_216.upd --source source.zip --out ui05
+          echo '912fd6a58a6c99bc2351562c2729c019882010c3b858dd782ba9635e8db935bb ui05/M9-3_005.UPD' | sha256sum --check
+          git clone --depth 1 https://github.com/marvinsir/leica-m-darkroom.wiki.git wiki
+          python3 repo/m9/test05/package05.py ui05 dist wiki
+          echo '76e2d24e228ac4d2a6821cd8470513a824156879a53871646712e78f1be6fca1 dist/M9-UI-0.5-Test1.zip' | sha256sum -c
+      - name: Publish prerelease, verify assets and update Wiki
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: marvinsir/leica-m-darkroom
+        run: |
+          set -euo pipefail
+          tag=m9-v0.5-test.1
+          gh auth setup-git --hostname github.com
+          gh release create "$tag" dist/* --target "$GITHUB_SHA" --prerelease --latest=false --title 'M Private Darkroom · M9 0.5 Camera Test 1 · 5207 / 800T' --notes-file repo/m9/test05/Release.md
+          gh release download "$tag" --dir verify
+          (cd verify && sha256sum -c SHA256SUMS.txt)
+          for x in dist/*; do cmp "$x" "verify/$(basename "$x")"; done
+          mkdir check
+          unzip -q verify/*.zip -d check
+          (cd check && sha256sum -c SHA256SUMS.txt)
+          cmp check/M9-3_005.UPD ui05/M9-3_005.UPD
+          cd wiki
+          git add M9-05-*.md M9-Philosophy.md M9-Darkroom-Edition.md Home.md
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'Publish 0.5 test guide in three languages with the actual About capture'
+          git push origin HEAD
+          git fetch origin HEAD
+          for f in M9-05-*.md M9-Philosophy.md M9-Darkroom-Edition.md Home.md; do git show "FETCH_HEAD:$f" | cmp - "$f"; done
+          echo 'Verified release, UPD, and Wiki'

@@ -1,5 +1,16 @@
 # M9 · Private Darkroom Edition
 
+**[M9 0.5 · Camera Test 1](https://github.com/marvinsir/leica-m-darkroom/releases/tag/m9-v0.5-test.1)** · [理念 / Philosophy / コンセプト](test05/Philosophy.md) · [繁體中文](test05/Guide-zh-Hant.md) · [English](test05/Guide-en.md) · [日本語](test05/Guide-ja.md)
+
+M9 / M-E (Typ 220) · 5207 / 800T · **非官方測試版，實機未驗證。Unofficial, hardware untested. 非公式・実機未検証。**
+
+0.5 保留熟悉的色彩，更新字體、翻譯與 About 頁。純 SD 載入仍在研究中。  
+0.5 updates type, translations and About while keeping both film looks. SD loading is separate research.  
+0.5 は従来の色を残し、書体・訳語・About 画面を更新しました。SD 読み込みは別途検証中です。
+
+[<img width="340" src="test05/M9-05-zh-Hant.jpg" alt="M9 0.5 · 5207 / 800T">](test05/README.md)  
+[Photo © Andrew Xu · CC BY-SA 2.0](test05/CREDITS.md) · [Posters](test05/README.md)
+
 **[0.4 Preview 1 · 7 款色表、三語指南與 Android 版介紹 · Desktop SD viewer and local builder · 使い方と全40種類の色](preview04/README.md)**
 
 [Experimental firmware 0.3 · 版權頁、SD 卡模擬與公開致謝](firmware/ABOUT-SD.md) · M9 / M-E (Typ 220) · 尚無真機驗證，外置色表不在固件內。
