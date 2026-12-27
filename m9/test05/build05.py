@@ -7,7 +7,7 @@ import build_about as logo
 from build_ccd_candidate import checked, require, leaves, sha, LUTS, BF_SHA, LUTS_SHA, BASE, within
 NAME="M9-3_005.UPD"
 
-def build(m,base,source,out,stock):
+def build(m,base,source,out,stock=None,translated=None):
     require(sha(base)==first.BASE_SHA,'wrong upstream')
     fw=m.Firmware(base)
     require(fw.pack()==base and len(base)==9554192,"base roundtrip")
@@ -24,6 +24,12 @@ def build(m,base,source,out,stock):
         key='GUI/FONT'+str(index)
         fonts[index],chars=first.font_patch(old[key],ttf,key)
         counts[key]=''.join(chars)
+    if translated:
+        localized=m.Firmware(checked(translated,'fe88f57c8f6a2089579617d8fbb64dcd98a0d871aeb3735ba1eee4a724030fb7'))
+        original=old
+        old=leaves(localized,m)
+        require(old=={**original,'GUI/FONT1':fonts[1],'GUI/FONT2':fonts[2],'GUI/TRANS':old['GUI/TRANS']},'localization changes')
+        fw=localized
     fonts[1],ranges=logo.patch_font(fonts[1],xml)
     host=logo.page(old['BF547'],{3:fonts[1],2:fonts[2]})
     require(host.count(b'Unofficial 0.3\0')==1,'page version')
@@ -36,16 +42,16 @@ def build(m,base,source,out,stock):
     data=fw.pack()
     back=m.Firmware(data)
     new=leaves(back,m)
-    require(len(data)==len(base) and back.pack()==data and m.crc32_raw(data)==0,'output')
+    require(len(data)==(9555428 if translated else len(base)) and back.pack()==data and m.crc32_raw(data)==0,'output')
     require(new=={**old,**patch} and new['GUI/TRANS']==old['GUI/TRANS'],'unexpected change')
     lines,errors=m.check_limits(back)
     errors+=m.check_protected(old,new)+m.check_l1_targets(old,new)
-    errors+=m.check_protected(leaves(m.Firmware(checked(stock,first.STOCK_SHA)),m),new)
+    if stock: errors+=m.check_protected(leaves(m.Firmware(checked(stock,first.STOCK_SHA)),m),new)
     require(not errors,str(errors))
     used=len(m.build_wad(m.find(back.tree,'LUTS/PROCESS').children))
     require(used==4193892 and m.LUTS_ARCHIVE_MAX-used==412,'PROCESS')
     report=dict(file=NAME,sha256=sha(data),bytes=len(data),base_sha256=sha(base),limits=lines,
-                changed=sorted(k for k in new if new[k]!=old[k]),glyphs=counts,logo_ranges=ranges,
+                changed=sorted(k for k in new if new[k]!=(original if translated else old)[k]),glyphs=counts,logo_ranges=ranges,
                 tran_sha256=sha(new['GUI/TRANS']),lut_sha256=sha(new[LUTS]),physical_test=False)
     print(json.dumps(report),flush=True)
     out.mkdir(exist_ok=True,parents=True)
@@ -55,7 +61,8 @@ def build(m,base,source,out,stock):
 if __name__=='__main__':
     p=argparse.ArgumentParser(description=__doc__)
     for k in ['base','stock','source','tools','out']:p.add_argument('--'+k,type=Path,required=True)
+    p.add_argument('--translated',type=Path)
     a=p.parse_args()
     sys.path.insert(0,str(a.tools.resolve()))
     import m9fw
-    build(m9fw,checked(a.base,first.BASE_SHA),a.source,a.out,stock=a.stock)
+    build(m9fw,checked(a.base,first.BASE_SHA),a.source,a.out,stock=a.stock,translated=a.translated)

@@ -1,4 +1,4 @@
-name: M9 0.5 UI-only hardware candidate checks
+name: M9 0.5 localized UI-only hardware candidate checks
 on:
   push:
     branches: [main]
@@ -49,8 +49,9 @@ jobs:
           curl -fsSL --retry 1 https://github.com/marvinsir/leica-m-darkroom/releases/download/v1.6.0/M-Private-Darkroom-1.6.0-source.zip -o source.zip
           python3 -m venv env
           env/bin/pip install --quiet pillow fonttools numpy scipy
-          env/bin/python repo/m9/test05/build05.py --tools upstream/tools --base base.upd --stock upstream/firmware/stock/m9-1_216.upd --source source.zip --out ui05
-          echo '0548f5a6928e2bdc2ecd298b7ac4217d32fcbc3339de23e619dc4f2eb725acc9 ui05/M9-3_005.UPD' | sha256sum --check
+          env/bin/python repo/m9/firmware/build_candidate.py --upstream upstream --base base.upd --stock upstream/firmware/stock/m9-1_216.upd --darkroom source.zip --out candidate
+          env/bin/python repo/m9/test05/build05.py --translated candidate/M9-3_001.UPD --tools upstream/tools --base base.upd --stock upstream/firmware/stock/m9-1_216.upd --source source.zip --out ui05
+          echo '912fd6a58a6c99bc2351562c2729c019882010c3b858dd782ba9635e8db935bb ui05/M9-3_005.UPD' | sha256sum --check
           export OBJCOPY="$PWD/upstream/emu/build-binutils/binutils/objcopy"
           # Upstream's simulator mounts a sparse test FAT image using macOS utilities.
           # On Linux, mtools writes ONLY the named temporary image at its documented 4 MiB partition offset.
