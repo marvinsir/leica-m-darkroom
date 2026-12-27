@@ -1,5 +1,15 @@
 # M9 · Private Darkroom Edition
 
+**[M9 0.7 · SD Only · Test 1](https://github.com/marvinsir/leica-m-darkroom/releases/tag/m9-v0.7-test.1)**　[繁體中文](https://github.com/marvinsir/leica-m-darkroom/blob/main/m9/sd07/Guide-zh-Hant.md) · [English](https://github.com/marvinsir/leica-m-darkroom/blob/main/m9/sd07/Guide-en.md) · [日本語](https://github.com/marvinsir/leica-m-darkroom/blob/main/m9/sd07/Guide-ja.md)
+
+**M9 / CCD M-E (Typ 220) · 非官方測試版，實機未驗證 · Unofficial, hardware untested · 非公式・実機未検証**
+
+[M9 0.7 Test 1 ZIP](https://github.com/marvinsir/leica-m-darkroom/releases/download/m9-v0.7-test.1/M9-SD-Only-0.7-Test1.zip) · [Android 1.6.1 APK](https://github.com/marvinsir/leica-m-darkroom/releases/download/v1.6.1/M-Private-Darkroom-1.6.1-arm64.apk) · [SHA-256](https://github.com/marvinsir/leica-m-darkroom/releases/download/m9-v0.7-test.1/SHA256SUMS.txt)
+
+七款色彩一次載入，關機前選的色彩下次開機繼續用。白天試 CCD，入夜試 TYO。想先用現有照片試色，可直接用 Android 版。  
+Load all seven looks once and keep your choice across restarts. Try CCD by day and TYO after dark. You can also start with a photo on Android.  
+7種類の色をまとめて読み込み、次の起動時も前回の色で撮れます。昼は CCD、夜は TYO がおすすめです。手元の写真で色を試すなら Android 版からどうぞ。
+
 **[M9 0.6 · SD Only · Test 1](sd06/)** · [繁體中文](sd06/Guide-zh-Hant.md) · [English](sd06/Guide-en.md) · [日本語](sd06/Guide-ja.md)
 
 **[0.6 測試包 · Download test ZIP · テスト版をダウンロード](https://github.com/marvinsir/leica-m-darkroom/releases/download/m9-v0.6-test.1/M9-SD-Only-0.6-Test1.zip)** · [發布說明 / Release notes / リリースノート](https://github.com/marvinsir/leica-m-darkroom/releases/tag/m9-v0.6-test.1) · [SHA-256](https://github.com/marvinsir/leica-m-darkroom/releases/download/m9-v0.6-test.1/SHA256SUMS.txt)
@@ -12,9 +22,9 @@ One of seven SD looks per boot. No built-in 5207 or 800T. Simulator tested only.
 
 M9 / M-E (Typ 220) · 5207 / 800T · **非官方測試版，實機未驗證。Unofficial, hardware untested. 非公式・実機未検証。**
 
-0.5 保留熟悉的色彩，更新字體、翻譯與 About 頁。外置色表請參考 0.6。  
-0.5 updates type, translations and About while keeping both film looks. For SD loading, see 0.6.  
-0.5 は従来の色を残し、書体・訳語・About 画面を更新しました。SD 読み込みは 0.6 を参照してください。
+0.5 保留熟悉的色彩，更新字體、翻譯與 About 頁。七款外置色表切換請參考 0.7。  
+0.5 updates type, translations and About while keeping both film looks. See 0.7 to switch SD looks in camera.  
+0.5 は従来の色を残し、書体・訳語・About 画面を更新しました。SD カードの色をカメラで切り替えるには 0.7 をご覧ください。
 
 [<img width="340" src="test05/M9-05-zh-Hant.jpg" alt="M9 0.5 · 5207 / 800T">](test05/README.md)  
 [Photo © Andrew Xu · CC BY-SA 2.0](test05/CREDITS.md) · [Posters](test05/README.md)

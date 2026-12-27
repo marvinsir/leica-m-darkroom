@@ -4,6 +4,8 @@
 
 [English](#english) · [繁體中文](#繁體中文) · [日本語](#日本語) · [Release notes · 更新說明 · 更新内容](Release-Notes.md)
 
+**[M9 0.7 + Android · 拍攝與後製 · Camera to phone · 撮影から現像まで](https://github.com/marvinsir/leica-m-darkroom/releases/tag/m9-v0.7-test.1)**　[繁體中文](https://github.com/marvinsir/leica-m-darkroom/blob/main/m9/sd07/Guide-zh-Hant.md) · [English](https://github.com/marvinsir/leica-m-darkroom/blob/main/m9/sd07/Guide-en.md) · [日本語](https://github.com/marvinsir/leica-m-darkroom/blob/main/m9/sd07/Guide-ja.md)
+
 | English | 繁體中文 | 日本語 |
 | --- | --- | --- |
 | [<img src="Poster-en.jpg" width="260" alt="English poster">](Poster-en.jpg) | [<img src="Poster-zh-TW.jpg" width="260" alt="繁體中文海報">](Poster-zh-TW.jpg) | [<img src="Poster-ja.jpg" width="260" alt="日本語ポスター">](Poster-ja.jpg) |

@@ -1,0 +1,96 @@
+name: Publish M9 0.7 Test 1 with Android 1.6.1 and three guides
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/m9-release07.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  release:
+    if: github.repository == 'marvinsir/leica-m-darkroom' && github.event.before == '28d10d4e826c66a43cb8424094295f8db339a335'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    permissions:
+      contents: write
+      actions: read
+    env:
+      GH_REPO: marvinsir/leica-m-darkroom
+      TAG: m9-v0.7-test.1
+      ASSET: M9-SD-Only-0.7-Test1.zip
+      APK: M-Private-Darkroom-1.6.1-arm64.apk
+      TESTED: 4fa2ec64ea5666b1b5a188649174e79f8acc6f14
+      FROZEN: 0bdc571325029eccceae8e9f96ef9101abfa1afe
+    steps:
+      - name: Confirm simulator run and Android stable version
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          test "$(gh api "repos/$GH_REPO/actions/runs/52157879445" --jq '.head_sha + "/" + .conclusion')" = "$TESTED/success"
+          gh api "repos/$GH_REPO/actions/runs/52157879445/jobs" | jq -e '(.jobs | length == 12) and all(.jobs[]; .conclusion == "success")'
+          test "$(gh api "repos/$GH_REPO/releases/latest" --jq .tag_name)" = v1.6.1
+      - name: Rebuild from 0.6, match original archive and verify original APK
+        run: |
+          set -euo pipefail
+          git clone --filter=blob:none --sparse "https://github.com/$GH_REPO.git" repo
+          git -C repo sparse-checkout set m9
+          git -C repo checkout --detach "$GITHUB_SHA"
+          git -C repo diff --exit-code "$TESTED" HEAD -- m9/sd07/build07.py m9/sd07/probe07.py m9/sd07/test07.py m9/sd06 m9/sd05 m9/firmware m9/preview04
+          mkdir frozen
+          for f in README.md Guide-zh-Hant.md Guide-en.md Guide-ja.md CREDITS.md verification.json; do
+            git -C repo show "$FROZEN:m9/sd07/$f" > "frozen/$f"
+          done
+          git clone --filter=blob:none --sparse https://github.com/LiJianle/leica-m9.git upstream
+          git -C upstream sparse-checkout set tools emu
+          git -C upstream checkout --detach 647619d617c79f3dab7c5895c4c6dabad3b47cac
+          curl -fsSL --retry 3 "https://github.com/$GH_REPO/releases/download/m9-v0.6-test.1/M9-SD-Only-0.6-Test1.zip" -o prev.zip
+          echo '313f97c42c49947adb3bbb0d1262a26ed625d3290616d35d49e44b8ffd79e613  prev.zip' | sha256sum -c
+          unzip -p prev.zip FIRMWARE/M9-3_006.UPD > prev.upd
+          export PYTHONPATH="$PWD/upstream/tools:$PWD/upstream/emu"
+          python3 repo/m9/sd07/build07.py prev.upd build
+          python3 repo/m9/sd07/package07.py build frozen dist
+          curl -fsSL --retry 3 "https://github.com/$GH_REPO/releases/download/v1.6.1/$APK" -o "dist/$APK"
+          echo "00842093f06ccf1d7ff6365437a6690bd66792d3b7e8499a04d7352fc0c06940  dist/$APK" | sha256sum -c
+          for code in zh-Hant en ja; do cp "repo/m9/sd07/Guide-$code.md" "dist/M9-Android-Guide-$code.md"; done
+          (cd dist && sha256sum *.zip *.apk *.md > SHA256SUMS.txt)
+      - name: Publish prerelease and verify anonymous downloads
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh release create "$TAG" dist/* --target "$GITHUB_SHA" --prerelease --latest=false --title 'M Private Darkroom · M9 0.7 SD Only Test 1 + Android 1.6.1' --notes-file repo/m9/sd07/Release.md
+          mkdir verify
+          for path in dist/*; do
+            file=$(basename "$path")
+            curl -fsSL --retry 5 --retry-all-errors "https://github.com/$GH_REPO/releases/download/$TAG/$file" -o "verify/$file"
+            cmp "$path" "verify/$file"
+          done
+          (cd verify && sha256sum -c SHA256SUMS.txt)
+          unzip -q "verify/$ASSET" -d kit
+          (cd kit && sha256sum -c SHA256SUMS.txt)
+          cmp kit/FIRMWARE/M9-3_007.UPD build/M9-3_007.UPD
+          cmp kit/SHOOTING/M9BANK.M9B build/M9BANK.M9B
+          test "$(gh api "repos/$GH_REPO/releases/latest" --jq .tag_name)" = v1.6.1
+          echo 'Verified ZIP, firmware, bank, APK and three language guides'
+      - name: Install and check wiki pages
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh auth setup-git --hostname github.com
+          git clone --depth 1 "https://github.com/$GH_REPO.wiki.git" wiki
+          python3 repo/m9/sd07/wiki07.py wiki
+          cd wiki
+          git add M9-07-*.md Home.md M9-Darkroom-Edition.md
+          if test -f v1.6.1-Guide.md; then git add v1.6.1-Guide.md; fi
+          if ! git diff --cached --quiet; then
+            git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'Add three M9 0.7 and Android guides with shooting recommendations'
+            git push origin HEAD
+          fi
+          git fetch origin HEAD
+          for f in M9-07-*.md Home.md M9-Darkroom-Edition.md v1.6.1-Guide.md; do
+            if test -f "$f"; then git show "FETCH_HEAD:$f" | cmp - "$f"; fi
+          done
+          git rev-parse HEAD
+          echo 'Wiki verified'
