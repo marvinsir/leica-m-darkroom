@@ -1,0 +1,72 @@
+{
+  "version": "0.6 Test 1",
+  "physical_verification": false,
+  "firmware_sha256": "6811ff4927cdfe4c88660173bdfab7794da29fe0bcb28e632fd881be13b4f1a5",
+  "ci": [
+    {
+      "run": "https://github.com/marvinsir/leica-m-darkroom/actions/runs/52059555766",
+      "commit": "51309d18a55d04b00951e83b1824b5142e6a3482",
+      "passed": [
+        "simulator (OFF)",
+        "simulator (rollback)",
+        "simulator (NONE)",
+        "simulator (upgrade)",
+        "simulator (CCD)",
+        "simulator (TOKYO)",
+        "simulator (BAD)",
+        "simulator (mount)"
+      ]
+    },
+    {
+      "run": "https://github.com/marvinsir/leica-m-darkroom/actions/runs/52059745188",
+      "commit": "0b07c7d6f0c5fc2765ad25cf0905eed9db4a027d",
+      "passed": [
+        "selector"
+      ]
+    },
+    {
+      "run": "https://github.com/marvinsir/leica-m-darkroom/actions/runs/52059861303",
+      "commit": "cc32950d577fca4640c7d4f58a1b3db736289362",
+      "passed": [
+        "simulator"
+      ]
+    }
+  ],
+  "capture_sha256": {
+    "OFF": {
+      "dng_sensor": "2b9415f66b1a1f4814525e94000b75b2202be89c13119eda0823f3c51c435b57",
+      "thumbnail": "1a849067cb7e2481ee9e563b40ddf594767197adc03bb00dbf40b9e1e2aaedb0",
+      "jpeg_decoded_pixels": "d06cff68eda2fddc20dbe13e30d920105c33b1a7ef2f78bb71cc504da61bbc29"
+    },
+    "NONE": {
+      "dng_sensor": "2b9415f66b1a1f4814525e94000b75b2202be89c13119eda0823f3c51c435b57",
+      "thumbnail": "1a849067cb7e2481ee9e563b40ddf594767197adc03bb00dbf40b9e1e2aaedb0",
+      "jpeg_decoded_pixels": "d06cff68eda2fddc20dbe13e30d920105c33b1a7ef2f78bb71cc504da61bbc29"
+    },
+    "CCD": {
+      "dng_sensor": "2b9415f66b1a1f4814525e94000b75b2202be89c13119eda0823f3c51c435b57",
+      "thumbnail": "8ad92d2784cf3348110e0f1c8712afd28a36c5e050ae6192d5be66347613d08b",
+      "jpeg_decoded_pixels": "c1b128cbfde31a77757d660942a3770c6c9fb228f0de99f4d9b2010656d68e14"
+    },
+    "TOKYO": {
+      "dng_sensor": "2b9415f66b1a1f4814525e94000b75b2202be89c13119eda0823f3c51c435b57",
+      "thumbnail": "93928f3e877110bb0b6f26d977fb4843b9139a2d78a6ba3dda9d783f069951a6",
+      "jpeg_decoded_pixels": "4f5fb6db64ac91518228db1054e4e04e5970b372f9b1b84f6ca2209546ba1f61"
+    },
+    "BAD": {
+      "dng_sensor": "2b9415f66b1a1f4814525e94000b75b2202be89c13119eda0823f3c51c435b57",
+      "thumbnail": "1a849067cb7e2481ee9e563b40ddf594767197adc03bb00dbf40b9e1e2aaedb0",
+      "jpeg_decoded_pixels": "d06cff68eda2fddc20dbe13e30d920105c33b1a7ef2f78bb71cc504da61bbc29"
+    }
+  },
+  "input": "Synthetic test chart, 1280x864 JPEG, virtual FAT32",
+  "bf547_unit_jpeg_model_sha256": {
+    "AMBER": "39da1bc23f9a2f0cc003daab7c4ba6441fced8f214c04e2b1cf8a7d98699c32d",
+    "CCD": "43fe2d6be69b7cf79121bfa1a51e5e64af1c79738754f5861537b79457017f4a",
+    "CINEMA": "22a5cc5bc6ac4455edc31e145e041a9c7b62f8f709abb1e61c7856c438f78cf1",
+    "FOREST": "f203a81bb1fe8940e3ca85dd1a7012b5078b54ece6fa9c526e1bc5d958ab60a8",
+    "PORTRAIT": "333e9ea5687146a8415ff7b2c6a4d381b4faac6e8dc91f549d448a8d574c1adf",
+    "TOKYO": "f3b1aac3bd191aca111925cc7ee17ad3d27b27f9203df26909f05e8314175607",
+    "TUNGSTEN": "5fbf7446cb1cd5fb378bf86ab26275fdb9e5c16089a1f53dab6b578472dcedf6"
+  }
+}

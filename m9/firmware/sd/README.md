@@ -1,3 +1,5 @@
+**[0.6 SD-only test · 7 external looks · simulator verified only](../../sd06/)**
+
 **[0.3 · Marvin About screen and SD-card simulation results](../ABOUT-SD.md)**
 
 Experimental for M9 and M-E (Typ 220). No hardware verification. The SD experiments are separate from the 0.3 firmware.
@@ -9,9 +11,7 @@ Experimental for M9 and M-E (Typ 220). No hardware verification. The SD experime
 This directory contains an offline converter and a strict reference parser for **M9L1**,
 a bounded, fixed-neutral, JPEG correction-only format for M9 and M-E CCD Typ 220.
 It deliberately does not carry an arbitrary 33³ cube, executable code, matrices,
-tone curves, CCD data, flash offsets or a firmware image. No existing camera
-firmware can read these files yet. Do not copy them to a camera expecting an
-effect. Candidate 0.2 remains unchanged.
+tone curves, CCD data, flash offsets or a firmware image. Candidates 0.2 and 0.3 cannot read these files. For a later SD-only test with a restricted set of seven files, see [0.6](../../sd06/).
 
 ## Why start with a residual-only format
 
