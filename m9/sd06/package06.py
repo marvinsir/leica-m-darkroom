@@ -20,6 +20,11 @@ def package(upd, out):
     files = {}
     for key in ['README.md','Guide-zh-Hant.md','Guide-en.md','Guide-ja.md','CREDITS.md','verification.json']:
         files[key] = (ROOT / key).read_bytes()
+    # The public download row was added after Test 1 was frozen.
+    readme = files['README.md'].decode().split('\n\n')
+    if readme[1].startswith('**[0.6 ') and 'releases/download/m9-v0.6-test.1/' in readme[1]:
+        del readme[1]
+        files['README.md'] = '\n\n'.join(readme).encode()
     for key in ['Upstream-MIT.txt','firmware/F5.6-OFL.txt','firmware/sd/ZexinLiu725-MIT.txt']:
         files[Path(key).name] = (ROOT.parent / key).read_bytes()
     for key in ['1-PAGE','2-MENU','3-PICK']:

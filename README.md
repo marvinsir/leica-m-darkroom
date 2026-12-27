@@ -26,6 +26,8 @@ Independent project by Marvin. No affiliation with Leica Camera AG. Poster scene
 
 **[M9 0.6 · SD Only · Test 1](m9/sd06/)** · [繁體中文](m9/sd06/Guide-zh-Hant.md) · [English](m9/sd06/Guide-en.md) · [日本語](m9/sd06/Guide-ja.md)
 
+**[0.6 測試包 · Download test ZIP · テスト版をダウンロード](https://github.com/marvinsir/leica-m-darkroom/releases/download/m9-v0.6-test.1/M9-SD-Only-0.6-Test1.zip)** · [發布說明 / Release notes / リリースノート](https://github.com/marvinsir/leica-m-darkroom/releases/tag/m9-v0.6-test.1) · [SHA-256](https://github.com/marvinsir/leica-m-darkroom/releases/download/m9-v0.6-test.1/SHA256SUMS.txt)
+
 7 款外置色表，開機讀取 1 款。無內建 5207 或 800T。僅通過模擬測試，實機未驗證。  
 One of seven SD looks per boot. No built-in 5207 or 800T. Simulator tested only.  
 7 種類のうち 1 種類を起動時に SD カードから読み込みます。5207・800T は非搭載。実機未検証です。

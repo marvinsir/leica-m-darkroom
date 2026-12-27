@@ -1,5 +1,7 @@
 # M Private Darkroom · M9 0.6 SD Only · Test 1
 
+**[0.6 測試包 · Download test ZIP · テスト版をダウンロード](https://github.com/marvinsir/leica-m-darkroom/releases/download/m9-v0.6-test.1/M9-SD-Only-0.6-Test1.zip)** · [發布說明 / Release notes / リリースノート](https://github.com/marvinsir/leica-m-darkroom/releases/tag/m9-v0.6-test.1) · [SHA-256](https://github.com/marvinsir/leica-m-darkroom/releases/download/m9-v0.6-test.1/SHA256SUMS.txt)
+
 [繁體中文](Guide-zh-Hant.md) · [English](Guide-en.md) · [日本語](Guide-ja.md) · [致謝 / Credits / 謝辞](CREDITS.md) · [Verification](verification.json)
 
 **非官方測試版，M9 和 CCD M-E（Typ 220）均未真機驗證。** 刷寫失敗可能無法開機，也可能無法透過 SD 卡恢復。請勿用工作機測試。
