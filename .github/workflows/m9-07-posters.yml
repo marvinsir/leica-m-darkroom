@@ -1,0 +1,43 @@
+name: Attach verified M9 0.7 and Android poster set
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/m9-07-posters.yml']
+permissions:
+  contents: read
+jobs:
+  publish:
+    if: github.repository == 'marvinsir/leica-m-darkroom' && github.event.before == '8c47a347af936dc97cb7d9fba9ba4af0f89ba049'
+    permissions:
+      contents: write
+    runs-on: ubuntu-24.04
+    timeout-minutes: 6
+    env:
+      GH_REPO: marvinsir/leica-m-darkroom
+      TAG: m9-v0.7-test.1
+      ZIP: M9-07-Android-161-Posters.zip
+    steps:
+      - name: Reproduce the reviewed poster set
+        run: |
+          set -euo pipefail
+          git clone --filter=blob:none --sparse "https://github.com/$GH_REPO.git" repo
+          git -C repo sparse-checkout set m9/sd07/posters
+          git -C repo checkout --detach "$GITHUB_SHA"
+          cd repo/m9/sd07/posters
+          export TZ=UTC LC_ALL=C
+          test "$(find . -name '*.jpg' | wc -l)" -eq 18
+          touch -t 202612280000.00 README.md */*.jpg
+          zip -0 -X -q "$GITHUB_WORKSPACE/$ZIP" README.md */*.jpg
+          cd "$GITHUB_WORKSPACE"
+          echo "541d70cc24d9eb4077a201c4d397bb6afdac8781c6c005acdd22701c0b02ce95  $ZIP" | sha256sum -c
+      - name: Add only the poster archive and verify the public bytes
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          test "$(gh release view "$TAG" --json isPrerelease --jq .isPrerelease)" = true
+          gh release upload "$TAG" "$ZIP"
+          curl -fsSL --retry 5 --retry-all-errors "https://github.com/$GH_REPO/releases/download/$TAG/$ZIP" -o public.zip
+          cmp "$ZIP" public.zip
+          unzip -t public.zip
+          echo 'Verified all three languages and the anonymous ZIP download'

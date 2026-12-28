@@ -6,6 +6,8 @@
 
 [繁體中文](Guide-zh-Hant.md) · [English](Guide-en.md) · [日本語](Guide-ja.md) · [Credits](CREDITS.md)
 
+[18 張宣傳圖 · Poster gallery · 全18枚](https://github.com/marvinsir/leica-m-darkroom/tree/main/m9/sd07/posters)　[ZIP · 繁中 / 日本語 / EN](https://github.com/marvinsir/leica-m-darkroom/releases/download/m9-v0.7-test.1/M9-07-Android-161-Posters.zip)
+
 ### 選一次，開機就能拍
 
 把 M9BANK.M9B 放在拍攝卡根目錄。第一次選好色彩，按 SET 確認，等寫卡完成後正常關機。下一次開機就沿用上次設定。換色時從 Film simulation → Film look 切換，無須重開機。想停用就選 Off。拍攝卡請勿放更新檔。
@@ -47,3 +49,4 @@ PYTHONPATH=upstream/tools:upstream/emu python3 m9/sd07/build07.py M9-3_006.UPD o
 ```
 
 The output directory contains M9-3_007.UPD and M9BANK.M9B. Compare their SHA-256 values with verification.json. The two files are for different cards. Read the guide before testing. GitHub’s automatic source archives do not contain the updater.
+

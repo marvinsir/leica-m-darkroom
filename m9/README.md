@@ -2,6 +2,8 @@
 
 **[M9 0.7 · SD Only · Test 1](https://github.com/marvinsir/leica-m-darkroom/releases/tag/m9-v0.7-test.1)**　[繁體中文](https://github.com/marvinsir/leica-m-darkroom/blob/main/m9/sd07/Guide-zh-Hant.md) · [English](https://github.com/marvinsir/leica-m-darkroom/blob/main/m9/sd07/Guide-en.md) · [日本語](https://github.com/marvinsir/leica-m-darkroom/blob/main/m9/sd07/Guide-ja.md)
 
+[18 張宣傳圖 · Poster gallery · 全18枚](https://github.com/marvinsir/leica-m-darkroom/tree/main/m9/sd07/posters)　[ZIP · 繁中 / 日本語 / EN](https://github.com/marvinsir/leica-m-darkroom/releases/download/m9-v0.7-test.1/M9-07-Android-161-Posters.zip)
+
 **M9 / CCD M-E (Typ 220) · 非官方測試版，實機未驗證 · Unofficial, hardware untested · 非公式・実機未検証**
 
 [M9 0.7 Test 1 ZIP](https://github.com/marvinsir/leica-m-darkroom/releases/download/m9-v0.7-test.1/M9-SD-Only-0.7-Test1.zip) · [Android 1.6.1 APK](https://github.com/marvinsir/leica-m-darkroom/releases/download/v1.6.1/M-Private-Darkroom-1.6.1-arm64.apk) · [SHA-256](https://github.com/marvinsir/leica-m-darkroom/releases/download/m9-v0.7-test.1/SHA256SUMS.txt)
@@ -108,3 +110,4 @@ python3 check.py M-Private-Darkroom-1.6.0-source.zip
 Published 0.1 HTML SHA-256 `5e2e5f21b3d3a2942cae5b56b8a29184e56bff746434cfcd88d42650c6e779fd`.
 
 [Chrome verification run](https://github.com/marvinsir/leica-m-darkroom/actions/runs/51990507395) checked the published files byte for byte, the four language menus, all eight LUTs in both grids, loading a local PNG, switching to the original, and page widths of 390, 768 and 1,280 CSS pixels. [Wiki publication](https://github.com/marvinsir/leica-m-darkroom/actions/runs/51990267794) verified the guide and home link after pushing.
+
