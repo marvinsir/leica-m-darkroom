@@ -7,7 +7,7 @@ permissions:
   contents: read
 jobs:
   publish:
-    if: github.repository == 'marvinsir/leica-m-darkroom' && github.event.before == '8c47a347af936dc97cb7d9fba9ba4af0f89ba049'
+    if: github.repository == 'marvinsir/leica-m-darkroom' && github.event.before == '1d26ce7c0a4204a131a65833296dffd416421693'
     permissions:
       contents: write
     runs-on: ubuntu-24.04
@@ -15,7 +15,7 @@ jobs:
     env:
       GH_REPO: marvinsir/leica-m-darkroom
       TAG: m9-v0.7-test.1
-      ZIP: M9-07-Android-161-Posters.zip
+      ARCHIVE: M9-07-Android-161-Posters.zip
     steps:
       - name: Reproduce the reviewed poster set
         run: |
@@ -27,17 +27,17 @@ jobs:
           export TZ=UTC LC_ALL=C
           test "$(find . -name '*.jpg' | wc -l)" -eq 18
           touch -t 202612280000.00 README.md */*.jpg
-          zip -0 -X -q "$GITHUB_WORKSPACE/$ZIP" README.md */*.jpg
+          zip -0 -X -q "$GITHUB_WORKSPACE/$ARCHIVE" README.md */*.jpg
           cd "$GITHUB_WORKSPACE"
-          echo "541d70cc24d9eb4077a201c4d397bb6afdac8781c6c005acdd22701c0b02ce95  $ZIP" | sha256sum -c
+          echo "541d70cc24d9eb4077a201c4d397bb6afdac8781c6c005acdd22701c0b02ce95  $ARCHIVE" | sha256sum -c
       - name: Add only the poster archive and verify the public bytes
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
           test "$(gh release view "$TAG" --json isPrerelease --jq .isPrerelease)" = true
-          gh release upload "$TAG" "$ZIP"
-          curl -fsSL --retry 5 --retry-all-errors "https://github.com/$GH_REPO/releases/download/$TAG/$ZIP" -o public.zip
-          cmp "$ZIP" public.zip
+          gh release upload "$TAG" "$ARCHIVE"
+          curl -fsSL --retry 5 --retry-all-errors "https://github.com/$GH_REPO/releases/download/$TAG/$ARCHIVE" -o public.zip
+          cmp "$ARCHIVE" public.zip
           unzip -t public.zip
-          echo 'Verified all three languages and the anonymous ZIP download'
+          echo 'Verified all three languages and the anonymous ARCHIVE download'
